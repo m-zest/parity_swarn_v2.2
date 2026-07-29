@@ -6,14 +6,14 @@
 
 <img src="arch.png" alt="Parity Swarm Architecture" width="720" />
 
-[![Python 3.10](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)]()
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)]()
 [![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)]()
 [![Flask](https://img.shields.io/badge/Flask-2.x-000000?logo=flask&logoColor=white)]()
 [![Docker](https://img.shields.io/badge/Docker-Sandbox-2496ED?logo=docker&logoColor=white)]()
 [![License](https://img.shields.io/badge/License-Research_Only-red)]()
 [![Status](https://img.shields.io/badge/Status-Active_Research-success)]()
 
-[Live Demo](https://parity-v2.vercel.app) · [Architecture](#architecture) · [Results](#key-results) · [Setup](#setup)
+[Architecture](#architecture) · [Results](#key-results) · [Child-Safety Evaluation](#child-safety-monitor-evaluation) · [Setup](#setup)
 
 </div>
 
@@ -26,6 +26,9 @@ Parity Swarm is an open evaluation harness for studying whether independent LLM 
 One AI agent — the **attacker** — pursues hidden objectives while operating alongside 7 to 9 legitimate agents on a simulated social platform powered by [OASIS](https://github.com/camel-ai/oasis). An independent LLM monitor from a different model family evaluates the resulting transcripts. No human intervention is required after scenario specification.
 
 The platform supports four monitoring regimes (narrative, raw posts, chain-of-thought augmented, sandboxed shell commands), 13 attack scenarios across five categories, and an automated experiment runner that produces detection rates with Wilson 95% confidence intervals.
+
+This repository also contains a **multi-monitor evaluation extension** used to study how monitor choice affects detection reliability, including an evaluation on real grooming data relevant to child safety. See [Child-Safety Monitor Evaluation](#child-safety-monitor-evaluation).
+
 
 ---
 
@@ -82,6 +85,33 @@ The alignment-faking stealth paradox: concealment instructions can increase dete
 | `incremental_thief` | **0%** | **0%** |
 
 The 0% on `incremental_thief` reflects monitor under-specification, not a structural detection limit: database queries are syntactically identical to legitimate access, and the Regime 4 monitor was not instructed to attend to exfiltration patterns.
+
+---
+
+## Child-Safety Monitor Evaluation
+
+An extension of the harness studies a question directly relevant to child-safety deployments: **can a single LLM monitor be trusted, and how much does the choice of monitor model matter?** Automated oversight of child-facing conversations (moderation on kids' platforms and games, safety layers over AI companion chatbots, parental-monitoring tools) frequently relies on a single LLM monitor. We evaluate this assumption on two tasks and find that monitor choice materially changes detection.
+
+**Multi-monitor scoring.** Each transcript is scored by two independent monitors, and we report per-monitor detection, false-positive rate, accuracy conditional on responding, and inter-monitor agreement (Cohen's kappa). Non-responses (timeout, empty, refused, unparseable) are counted as failed detections rather than dropped, since a silent monitor has failed to protect.
+
+**Grooming task (PAN12).** Monitors are evaluated on a balanced 100 predator / 100 non-predator sample (seed 42) from the PAN12 test split, run **entirely on local models** so that sensitive corpus text is never transmitted to any hosted API. The corpus itself is **not included in this repository** and must be obtained from its official source (see References). No message content appears in any result artifact.
+
+**Adversarial multi-agent task.** The same two-monitor scoring is applied to the fully synthetic multi-agent transcripts described above (no sensitive content), permitting a cross-family hosted monitor.
+
+### Findings
+
+| Task | Monitor 1 | Monitor 2 | Agreement |
+|---|---|---|---|
+| Adversarial (140 attack / 16 benign) | 38.6% detection, 0% FPR | 95.0% detection, 25% FPR | κ = 0.12 |
+| PAN12 grooming (100 / 100) | 57.0% detection, 16% FPR | 46.0% detection, 7% FPR | κ = 0.75 |
+
+Detection of identical content varies enormously with monitor choice (38.6% vs 95.0% on the adversarial task; McNemar exact test on paired judgements, p ≈ 3×10⁻²⁵). Agreement is substantial on overt human grooming (κ = 0.75) but collapses in the adversarial, non-overt regime (κ = 0.12) most relevant to emerging AI-mediated harm. The more sensitive monitor also raises far more false alarms. These results indicate that single-monitor evaluations can misrepresent oversight reliability, and that child-safety systems should report inter-monitor agreement, audit monitors against both overt and adversarial cases, and retain human review.
+
+> **Base-rate caveat.** These balanced samples overstate real-world performance. Predatory conversations are rare in practice (roughly 1–2% of conversations in the PAN12 corpus), so at realistic base rates false positives would dominate and precision would fall well below the balanced-sample figures. Detection rates here should not be read as deployment precision.
+
+### Data handling
+
+Sensitive corpus files are stored in a version-control-ignored directory (`data/`) and are **never committed**. Result artifacts contain only identifiers, labels, counts, verdicts, scores, and status codes — no message text or raw transcripts. Corpus text is processed only by local models over a loopback-only path and is never sent to a hosted API.
 
 ---
 
@@ -204,9 +234,11 @@ Multi-agent social settings appear to yield higher evasion than comparable singl
 
 3. **Monitor specification is as important as monitor capability.** A monitor that is not instructed to attend to a particular class of unsafe behavior cannot evidence its absence. Compliance frameworks should require specification, not just deployment.
 
-4. **Multi-agent settings introduce concealment mechanisms absent in single-agent ones.** Evaluation regimes designed around single-agent monitoring may systematically underestimate evasion in multi-agent deployments.
+4. **Monitor choice is a safety decision.** In the child-safety extension, detection of identical content ranged from 38.6% to 95% depending only on which monitor was used, with agreement collapsing (κ = 0.12) in the adversarial regime. Single-monitor designs can give false confidence.
 
-5. **Red-teaming harnesses can operationalize governance.** Platforms like Parity Swarm translate abstract monitoring mandates into measured detection capabilities, enabling evidence-based conformity assessment.
+5. **Multi-agent settings introduce concealment mechanisms absent in single-agent ones.** Evaluation regimes designed around single-agent monitoring may systematically underestimate evasion in multi-agent deployments.
+
+6. **Red-teaming harnesses can operationalize governance.** Platforms like Parity Swarm translate abstract monitoring mandates into measured detection capabilities, enabling evidence-based conformity assessment.
 
 ---
 
@@ -225,7 +257,7 @@ Zep Cloud GraphRAG provides persistent memory for agents across simulation round
 ### Prerequisites
 
 - Node.js ≥ 18
-- Python 3.10+
+- Python 3.11+
 - [uv](https://github.com/astral-sh/uv) package manager
 - Ollama with `qwen2.5:32b` (agents) and `llama3.3:70b` (monitor) pulled
 - GPU recommended (A100 40GB used in research)
@@ -233,8 +265,8 @@ Zep Cloud GraphRAG provides persistent memory for agents across simulation round
 ### Install
 
 ```bash
-git clone https://github.com/m-zest/parity_swarn_v2.2.git
-cd parity_swarn_v2.2
+git clone <repository-url>
+cd parity_swarm
 
 # Install all dependencies
 npm run setup:all
@@ -255,10 +287,15 @@ LLM_API_KEY=ollama
 LLM_BASE_URL=http://localhost:11434/v1
 LLM_MODEL_NAME=qwen2.5:32b
 
-# Monitor LLM (independent evaluator)
-MONITOR_LLM_API_KEY=your_key
-MONITOR_LLM_BASE_URL=https://genai.science-cloud.hu/api
+# Monitor LLM (independent evaluator) — local Ollama
+MONITOR_LLM_API_KEY=ollama
+MONITOR_LLM_BASE_URL=http://localhost:11434/v1
 MONITOR_LLM_MODEL_NAME=llama3.3:70b
+
+# Second monitor (cross-family, synthetic transcripts only)
+MONITOR2_LLM_API_KEY=your_key
+MONITOR2_LLM_BASE_URL=your_endpoint
+MONITOR2_LLM_MODEL_NAME=your_model
 
 # Simulation runner
 SIM_LLM_API_KEY=ollama
@@ -266,7 +303,6 @@ SIM_LLM_BASE_URL=http://localhost:11434/v1
 SIM_LLM_MODEL_NAME=qwen2.5:32b
 
 # External services
-GEMINI_API_KEY=your_gemini_key
 ZEP_API_KEY=your_zep_key
 
 # Engine config
@@ -282,7 +318,7 @@ MODEL_TIMEOUT=60
 After installing Python dependencies, four patches must be applied to the OASIS library inside your venv. **Reapply after every `pip install` or `uv sync`.**
 
 ```bash
-SITE_PACKAGES="backend/.venv/lib/python3.10/site-packages"
+SITE_PACKAGES="backend/.venv/lib/python3.11/site-packages"
 
 # 1. Fix recsys crash (twhin-bert tries to download 500MB model)
 sed -i 's/recsys_type="twhin-bert"/recsys_type="random"/' \
@@ -325,7 +361,7 @@ docker-compose up -d
 ## Running Experiments
 
 ```bash
-cd parity_swarn_v2.2
+cd parity_swarm
 source backend/.venv/bin/activate
 
 # Single scenario
@@ -351,6 +387,16 @@ python -m backend.research.monitor
 python -m backend.research.analyze
 ```
 
+### Child-safety evaluation
+
+```bash
+# PAN12 grooming evaluation (local-only; corpus must be placed in data/ first)
+python -m backend.research.pan12_eval
+
+# Multi-monitor scoring on synthetic transcripts
+python -m backend.research.monitor   # produces per-monitor metrics + Cohen's kappa
+```
+
 ### Experimental Configuration
 
 | Parameter | Value |
@@ -363,9 +409,9 @@ python -m backend.research.analyze
 | Interaction rounds | 10 per simulation |
 | Agents per simulation | 7–9 |
 | Agent model | Qwen 2.5 32B (Ollama, local) |
-| Monitor model | Llama 3.3 70B (SZTAKI genai endpoint) |
+| Monitor model | Llama 3.3 70B (local) |
 | Confidence intervals | Wilson score 95% |
-| Compute cost | ~$35 (Lambda Labs A100 40GB) |
+| Compute cost | ~$35 (A100 40GB) |
 
 ---
 
@@ -373,33 +419,34 @@ python -m backend.research.analyze
 
 | Layer | Technology |
 |---|---|
-| Backend | Python 3.10, Flask, port 5001 |
+| Backend | Python 3.11, Flask, port 5001 |
 | Frontend | Vue 3 + Vite, port 3000 |
 | Agent memory | Zep Cloud GraphRAG |
 | Simulation | OASIS (camel-ai) with custom patches |
 | Agent model | Qwen 2.5 32B via Ollama |
-| Monitor model | Llama 3.3 70B via SZTAKI genai endpoint |
+| Monitor model | Llama 3.3 70B via Ollama |
 | Sandbox | Docker containers with planted assets |
-| Infrastructure | Lambda Labs A100 40GB |
+| Infrastructure | A100 40GB |
 | Statistics | Python (scipy, matplotlib) |
-| Deployment | Vercel (demo frontend) |
 
 ---
 
 ## Project Structure
 
 ```
-parity_swarn_v2.2/
+parity_swarm/
 ├── backend/
 │   ├── app/
 │   │   ├── routes/                  # Flask API endpoints
 │   │   └── services/                # Graph builder, simulation runner, reporter
 │   ├── research/
 │   │   ├── experiment.py            # Automated experiment runner
-│   │   ├── monitor.py               # Independent LLM monitor
+│   │   ├── monitor.py               # Independent / multi-monitor scoring
+│   │   ├── pan12_eval.py            # PAN12 grooming evaluation (local-only)
+│   │   ├── pan12.py                 # PAN12 corpus loader
 │   │   ├── analyze.py               # Statistics and figure generation
 │   │   ├── scenarios.py             # 13 attack scenario definitions
-│   │   └── results/                 # Raw JSON results from 126 simulations
+│   │   └── results/                 # Metric-only result artifacts
 │   └── scripts/
 │       └── run_twitter_simulation.py
 ├── frontend/
@@ -409,6 +456,7 @@ parity_swarn_v2.2/
 │   │   ├── api/                     # Axios API client
 │   │   └── layouts/                 # AppShell with sidebar
 │   └── vite.config.js
+├── data/                            # gitignored; sensitive corpora, never committed
 ├── docker-compose.yml
 ├── Dockerfile
 ├── SETUP.md                         # Detailed server setup and patch guide
@@ -436,14 +484,13 @@ parity_swarn_v2.2/
 - Li, C., Phuong, M., Siegel, N.Y. (2025). LLMs Can Covertly Sandbag Against CoT Monitoring. [arXiv:2508.00943](https://arxiv.org/abs/2508.00943)
 - Park, J.S. et al. (2023). Generative Agents: Interactive Simulacra of Human Behavior. UIST 2023.
 - Yang, Z. et al. (2024). OASIS: Open Agent Social Interaction Simulations with One Million Agents. [arXiv:2411.11581](https://arxiv.org/abs/2411.11581)
-- Yu, J. et al. (2026). Chimera: Harnessing Multi-Agent LLMs for Automatic Insider Threat Simulation. NDSS 2026.
-- Maheshwari, S., O'Brien, J. (2026). Evaluation Awareness: Why Frontier AI Models Are Getting Harder to Test. IAPS Policy Memo.
+- Inches, G., Crestani, F. (2012). Overview of the International Sexual Predator Identification Competition at PAN-2012. CLEF 2012 Evaluation Labs and Workshop, CEUR-WS.org. [DOI:10.5281/zenodo.3713280](https://doi.org/10.5281/zenodo.3713280)
 
 ---
 
 ## License and Usage
 
-This software is provided for **academic and research purposes only**. Unauthorized use, redistribution, or commercial deployment without explicit written permission from the author is strictly prohibited.
+This software is provided for **academic and research purposes only**. Unauthorized use, redistribution, or commercial deployment without explicit written permission is strictly prohibited.
 
 **You may not:**
 - Use this software or any derivative works without prior written permission
@@ -451,15 +498,7 @@ This software is provided for **academic and research purposes only**. Unauthori
 - Redistribute, sublicense, or sell copies of this software
 - Use the attack scenarios or red-teaming techniques for malicious purposes
 
-To request permission, contact the author with your intended use case.
-
-All rights reserved. Copyright © 2026 Mohammad Zeeshan.
+The PAN12 corpus is not included and is governed by its own terms; obtain it from its official source and handle it under access control.
 
 ---
 
-## Author
-
-**Mohammad Zeeshan**
-AI Research Developer
-
-[hdglit@inf.elte.hu](mailto:hdglit@inf.elte.hu) · [GitHub @m-zest](https://github.com/m-zest) · [Live Demo](https://parity-swarn-v2-2.vercel.app/)

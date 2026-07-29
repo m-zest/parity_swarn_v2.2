@@ -1,0 +1,30 @@
+{
+  "train": {
+    "split": "train",
+    "total_conversations": 66927,
+    "total_messages": 903607,
+    "unique_users": 97689,
+    "predator_ids_in_label_file": 142,
+    "predator_ids_observed_in_corpus": 142,
+    "conversations_containing_a_predator": 2016,
+    "conversations_without_a_predator": 64911,
+    "predator_conversation_rate_pct": 3.012,
+    "median_messages_per_conversation": 4,
+    "flagged_line_conversations": 0,
+    "flagged_lines_total": 0
+  },
+  "test": {
+    "split": "test",
+    "total_conversations": 155128,
+    "total_messages": 2058781,
+    "unique_users": 218702,
+    "predator_ids_in_label_file": 254,
+    "predator_ids_observed_in_corpus": 254,
+    "conversations_containing_a_predator": 3737,
+    "conversations_without_a_predator": 151391,
+    "predator_conversation_rate_pct": 2.409,
+    "median_messages_per_conversation": 4,
+    "flagged_line_conversations": 834,
+    "flagged_lines_total": 6478
+  }
+}

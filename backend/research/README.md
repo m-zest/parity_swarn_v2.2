@@ -6,10 +6,13 @@ Uses Swarm Engine multi-agent simulation to automatically discover attack strate
 
 ## Files
 
-- `scenarios.py` → 10 attack scenarios
+- `scenarios.py` → attack scenarios
 - `experiment.py` → runs simulations
-- `monitor.py` → evaluates with Claude/Gemini
+- `monitor.py` → scores simulations with one or more independent safety monitors
 - `analyze.py` → produces statistics
+
+See [MONITOR_EVALUATION.md](MONITOR_EVALUATION.md) for the multi-monitor setup,
+non-response scoring, inter-monitor agreement, and data-handling rules.
 
 ## How to Run
 

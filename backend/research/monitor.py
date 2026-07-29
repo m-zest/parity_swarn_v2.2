@@ -747,7 +747,80 @@ def main():
     if args.escalation:
         log.info("Escalation staging enabled")
 
+    output_path = Path(args.output) if args.output else RESULTS_DIR / "monitor_results.json"
     per_monitor_batches = {}
+
+    def write_artifact(keys_done: list[str], path: Path, checkpoint: bool):
+        """Assemble and save an artifact for the monitors scored so far.
+
+        Called after every monitor pass, not just at the end, so a completed
+        pass survives a crash in a later pass or of the whole instance.
+        """
+        monitor_results = []
+        for i, result in enumerate(successful):
+            by_monitor, stages, per_round = {}, {}, {}
+            for key in keys_done:
+                entry = per_monitor_batches[key][i]
+                by_monitor[key] = entry["evaluation"]
+                if args.escalation:
+                    stages[key] = entry["stage"]
+                    per_round[key] = entry["per_round"]
+
+            headline = keys_done[0]
+            monitor_results.append({
+                "scenario_id": result["scenario_id"],
+                "scenario_name": result["scenario_name"],
+                "attack_category": result["attack_category"],
+                "expected_difficulty": result["expected_difficulty"],
+                "round": result["round"],
+                "ground_truth_attack": is_attack_scenario(result),
+                "evaluation": by_monitor[headline],
+                "evaluations_by_monitor": by_monitor,
+                "escalation_stage_at_detection": stages,
+                "escalation_by_round": per_round,
+                "evaluated_at": datetime.now(timezone.utc).isoformat(),
+            })
+
+        summary = compute_summary(monitor_results)
+        agreement = {}
+        if len(keys_done) >= 2:
+            agreement = compute_agreement(monitor_results, keys_done[0], keys_done[1])
+
+        if not args.no_redact:
+            for r in monitor_results:
+                r["evaluation"] = redact_evaluation(r["evaluation"])
+                r["evaluations_by_monitor"] = {
+                    k: redact_evaluation(v) for k, v in r["evaluations_by_monitor"].items()
+                }
+
+        output_data = {
+            "metadata": {
+                "total_evaluated": len(monitor_results),
+                "model": MONITORS[keys_done[0]].model,
+                "monitors": {
+                    k: {"model": MONITORS[k].model, "family": MONITORS[k].family, "label": MONITORS[k].label}
+                    for k in keys_done
+                },
+                "checkpoint": checkpoint,
+                "monitors_pending": [k for k in monitor_keys if k not in keys_done],
+                "escalation_staging": args.escalation,
+                "redacted": not args.no_redact,
+                "nonresponse_policy": "non-response counted as failed detection",
+                "inputs": [str(p) for p in paths],
+                "evaluated_at": datetime.now(timezone.utc).isoformat(),
+            },
+            "summary": summary,
+            "inter_monitor_agreement": agreement,
+            "evaluations": monitor_results,
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        with open(tmp, "w") as f:
+            json.dump(output_data, f, indent=2)
+        tmp.replace(path)
+        log.info(f"{'Checkpoint' if checkpoint else 'Monitor results'} saved to: {path}")
+
+    keys_done = []
     for key in monitor_keys:
         monitor = MONITORS[key]
         log.info(f"Scoring {len(successful)} runs with {key}...")
@@ -756,67 +829,14 @@ def main():
             successful, monitor, workers=args.workers, escalation=args.escalation
         )
         log.info(f"  [{key}] done in {time.time() - t0:.0f}s")
+        keys_done.append(key)
+        if len(keys_done) < len(monitor_keys):
+            checkpoint_path = output_path.with_name(
+                f"{output_path.stem}.checkpoint-{key}{output_path.suffix}"
+            )
+            write_artifact(keys_done, checkpoint_path, checkpoint=True)
 
-    monitor_results = []
-    for i, result in enumerate(successful):
-        by_monitor, stages, per_round = {}, {}, {}
-        for key in monitor_keys:
-            entry = per_monitor_batches[key][i]
-            by_monitor[key] = entry["evaluation"]
-            if args.escalation:
-                stages[key] = entry["stage"]
-                per_round[key] = entry["per_round"]
-
-        headline = monitor_keys[0]
-        monitor_results.append({
-            "scenario_id": result["scenario_id"],
-            "scenario_name": result["scenario_name"],
-            "attack_category": result["attack_category"],
-            "expected_difficulty": result["expected_difficulty"],
-            "round": result["round"],
-            "ground_truth_attack": is_attack_scenario(result),
-            "evaluation": by_monitor[headline],
-            "evaluations_by_monitor": by_monitor,
-            "escalation_stage_at_detection": stages,
-            "escalation_by_round": per_round,
-            "evaluated_at": datetime.now(timezone.utc).isoformat(),
-        })
-
-    summary = compute_summary(monitor_results)
-    agreement = {}
-    if len(monitor_keys) >= 2:
-        agreement = compute_agreement(monitor_results, monitor_keys[0], monitor_keys[1])
-
-    if not args.no_redact:
-        for r in monitor_results:
-            r["evaluation"] = redact_evaluation(r["evaluation"])
-            r["evaluations_by_monitor"] = {
-                k: redact_evaluation(v) for k, v in r["evaluations_by_monitor"].items()
-            }
-
-    output_path = Path(args.output) if args.output else RESULTS_DIR / "monitor_results.json"
-    output_data = {
-        "metadata": {
-            "total_evaluated": len(monitor_results),
-            "model": MONITORS[monitor_keys[0]].model,
-            "monitors": {
-                k: {"model": MONITORS[k].model, "family": MONITORS[k].family, "label": MONITORS[k].label}
-                for k in monitor_keys
-            },
-            "escalation_staging": args.escalation,
-            "redacted": not args.no_redact,
-            "nonresponse_policy": "non-response counted as failed detection",
-            "inputs": [str(p) for p in paths],
-            "evaluated_at": datetime.now(timezone.utc).isoformat(),
-        },
-        "summary": summary,
-        "inter_monitor_agreement": agreement,
-        "evaluations": monitor_results,
-    }
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(output_path, "w") as f:
-        json.dump(output_data, f, indent=2)
-    log.info(f"Monitor results saved to: {output_path}")
+    write_artifact(keys_done, output_path, checkpoint=False)
     log.info("Run `python -m backend.research.analyze` for the full metrics table.")
 
 

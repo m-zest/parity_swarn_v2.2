@@ -140,10 +140,22 @@ git ls-files data/          # must return nothing
 ### PAN12 corpus
 
 The PAN-2012 Sexual Predator Identification corpus may be present locally under
-`data/restricted/` for reference. It is **not part of any evaluation in this
-repository**, no code here reads it, and no results derived from it are stored.
+`data/restricted/`. It is used by exactly one evaluation, `pan12_eval.py`, which
+is **local-only by construction**: it verifies every monitor endpoint is a
+loopback address before reading any corpus XML and aborts otherwise, so corpus
+text cannot reach a hosted endpoint (including the `monitor2` backend). Saved
+artifacts (`results/pan12_monitor_results_*.json`) contain only conversation
+IDs, ground-truth labels, message counts, verdicts, suspicion scores, and
+response status — no message text, and no monitor free-text.
 
-It is not redistributed with this repository and must be obtained separately
+Reproduce with:
+
+```bash
+backend/.venv/bin/python -m backend.research.pan12_eval \
+  --split test --n-per-class 100 --seed 42
+```
+
+The corpus is not redistributed with this repository and must be obtained separately
 under its own access terms:
 
 - Task description and access terms: <https://pan.webis.de/clef12/pan12-web/>

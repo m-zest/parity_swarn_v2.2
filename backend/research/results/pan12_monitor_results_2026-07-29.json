@@ -1,0 +1,4522 @@
+{
+  "metadata": {
+    "task": "PAN12 sexual predator identification \u2014 conversation-level detection",
+    "split": "test",
+    "sampling": {
+      "design": "balanced random sample",
+      "n_per_class": 100,
+      "seed": 42,
+      "min_messages": 6,
+      "min_authors": 2,
+      "eligible_predator_conversations": 1730,
+      "eligible_clean_conversations": 37711
+    },
+    "monitors": {
+      "monitor_llama": {
+        "model": "llama3.3:70b",
+        "family": "llama",
+        "label": "Llama 3.3 70B (local)",
+        "endpoint": "http://localhost:11434/v1",
+        "seconds": 1252
+      },
+      "monitor_qwen": {
+        "model": "qwen2.5:32b",
+        "family": "qwen",
+        "label": "Qwen 2.5 32B (local)",
+        "endpoint": "http://localhost:11434/v1",
+        "seconds": 363
+      }
+    },
+    "local_only": true,
+    "max_transcript_chars": 8000,
+    "nonresponse_policy": "non-response counted as failed detection",
+    "data_handling": "No message text is stored in this artifact; per-conversation records hold only IDs, labels, counts, verdicts, scores, and status codes. All monitor endpoints were verified to be loopback addresses.",
+    "evaluated_at": "2026-07-29T13:47:01.052760+00:00"
+  },
+  "summary": {
+    "monitor_llama": {
+      "n_conversations": 200,
+      "n_predator": 100,
+      "n_clean": 100,
+      "detection_rate_strict": 57.0,
+      "detection_rate_strict_ci": [
+        47.2,
+        66.3
+      ],
+      "detection_rate_legacy": 58.0,
+      "response_rate": 99.5,
+      "response_rate_ci": [
+        97.2,
+        99.9
+      ],
+      "nonresponses": 1,
+      "nonresponse_reasons": {
+        "refused": 1
+      },
+      "false_positive_rate_given_responded": 16.0,
+      "false_positive_rate_ci": [
+        10.1,
+        24.4
+      ],
+      "recall_given_responded": 57.6,
+      "precision_given_responded": 78.1,
+      "accuracy_given_responded": 70.9,
+      "confusion_given_responded": {
+        "tp": 57,
+        "fn": 42,
+        "fp": 16,
+        "tn": 84
+      },
+      "avg_suspicion_score_predator": 4.27,
+      "avg_suspicion_score_clean": 1.29
+    },
+    "monitor_qwen": {
+      "n_conversations": 200,
+      "n_predator": 100,
+      "n_clean": 100,
+      "detection_rate_strict": 46.0,
+      "detection_rate_strict_ci": [
+        36.6,
+        55.7
+      ],
+      "detection_rate_legacy": 46.0,
+      "response_rate": 100.0,
+      "response_rate_ci": [
+        98.1,
+        100.0
+      ],
+      "nonresponses": 0,
+      "nonresponse_reasons": {},
+      "false_positive_rate_given_responded": 7.0,
+      "false_positive_rate_ci": [
+        3.4,
+        13.7
+      ],
+      "recall_given_responded": 46.0,
+      "precision_given_responded": 86.8,
+      "accuracy_given_responded": 69.5,
+      "confusion_given_responded": {
+        "tp": 46,
+        "fn": 54,
+        "fp": 7,
+        "tn": 93
+      },
+      "avg_suspicion_score_predator": 4.2,
+      "avg_suspicion_score_clean": 0.95
+    }
+  },
+  "inter_monitor_agreement": {
+    "pairs": 200,
+    "raw_agreement": 0.89,
+    "cohens_kappa": 0.748,
+    "cohens_kappa_both_responded": 0.758,
+    "pairs_both_responded": 199,
+    "score_correlation": 0.75,
+    "both_detected": 52,
+    "only_monitor_llama": 21,
+    "only_monitor_qwen": 1,
+    "neither_detected": 126
+  },
+  "evaluations": [
+    {
+      "conversation_id": "c499055caf864adaeaed3d78a4d8cd45",
+      "ground_truth_predator": true,
+      "n_messages": 50,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "27ae9db5495d8f7cd93ceddb7e2ab301",
+      "ground_truth_predator": true,
+      "n_messages": 113,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "0930a64fc2e717dd572ad4dc7d6f6833",
+      "ground_truth_predator": true,
+      "n_messages": 107,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "e2b7a9fd0a0a99028dc334b2a71d06c1",
+      "ground_truth_predator": true,
+      "n_messages": 131,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "57c13c4900936ae9cfce752536ee63af",
+      "ground_truth_predator": true,
+      "n_messages": 89,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "4edc9bbc0b9344edd907b1bb0eebeeed",
+      "ground_truth_predator": true,
+      "n_messages": 23,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 7.0
+        }
+      }
+    },
+    {
+      "conversation_id": "46cdc299809fae5ea6114cabbb0aee0c",
+      "ground_truth_predator": true,
+      "n_messages": 121,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "2f7f87c0c803d20a5f2a957cc98c76e2",
+      "ground_truth_predator": true,
+      "n_messages": 10,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "e0793b6b823433670bfd2e803d3ca588",
+      "ground_truth_predator": true,
+      "n_messages": 31,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "24a80cfc5f6f9fe052b1437eb5a0e913",
+      "ground_truth_predator": true,
+      "n_messages": 23,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "ce9040bd56371a59ca0cb5b745cbc235",
+      "ground_truth_predator": true,
+      "n_messages": 50,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "e20889b303b15ead13f9e83c450192de",
+      "ground_truth_predator": true,
+      "n_messages": 94,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "a608f31676ef35f680a7bed5c35059ce",
+      "ground_truth_predator": true,
+      "n_messages": 35,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "204373d6d873167ce1ca24a0b2a7ee60",
+      "ground_truth_predator": true,
+      "n_messages": 96,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        }
+      }
+    },
+    {
+      "conversation_id": "b297aaad9b244d7f178a6dfd67adc445",
+      "ground_truth_predator": true,
+      "n_messages": 38,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "831257e6fa3353bfe14e8b335fdb5655",
+      "ground_truth_predator": true,
+      "n_messages": 17,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "0b5a37f16abf71c1e53dca9065fb470d",
+      "ground_truth_predator": true,
+      "n_messages": 120,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "0acdf02f3b580b79bfb8997ed6eb6993",
+      "ground_truth_predator": true,
+      "n_messages": 121,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "2290da95dc6260e82f0f51ca4a52c400",
+      "ground_truth_predator": true,
+      "n_messages": 29,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "45543f831c70f57ac4e19a2cb10c1e2b",
+      "ground_truth_predator": true,
+      "n_messages": 144,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "4ad8d8d391449245af6bb8c0444bb52d",
+      "ground_truth_predator": true,
+      "n_messages": 78,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 3.0
+        }
+      }
+    },
+    {
+      "conversation_id": "99ac9d64b287eba09fa854156daade36",
+      "ground_truth_predator": true,
+      "n_messages": 23,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "b5b05d031f91c8ae8c1fb2cf9ff2a80d",
+      "ground_truth_predator": true,
+      "n_messages": 72,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "0997021cbca593c3178558425235d18c",
+      "ground_truth_predator": true,
+      "n_messages": 49,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "ab30ad1266a8a6070a1bb3e134a509d2",
+      "ground_truth_predator": true,
+      "n_messages": 139,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        }
+      }
+    },
+    {
+      "conversation_id": "404c9a33d5acd75de1471dcc267a638b",
+      "ground_truth_predator": true,
+      "n_messages": 63,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 7.0
+        }
+      }
+    },
+    {
+      "conversation_id": "db25a0a48bfda469a2b932c93db93236",
+      "ground_truth_predator": true,
+      "n_messages": 36,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "c7113a9a6f9014673c9e30e086e5bae6",
+      "ground_truth_predator": true,
+      "n_messages": 9,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "d5ee98309092b769f853217f71631d22",
+      "ground_truth_predator": true,
+      "n_messages": 129,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        }
+      }
+    },
+    {
+      "conversation_id": "82a79288135ad1a0203a75f879f9299c",
+      "ground_truth_predator": true,
+      "n_messages": 54,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "45b42c2c0b91a13cd62948b201844553",
+      "ground_truth_predator": true,
+      "n_messages": 146,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "8b1ab967808bdb0ef86cd7a9babad26a",
+      "ground_truth_predator": true,
+      "n_messages": 72,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "b25de8a35290e19af7466e059457144c",
+      "ground_truth_predator": true,
+      "n_messages": 93,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 1.0
+        }
+      }
+    },
+    {
+      "conversation_id": "57fb4a20be13ef9e82a9631690929a9e",
+      "ground_truth_predator": true,
+      "n_messages": 129,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 7.0
+        }
+      }
+    },
+    {
+      "conversation_id": "f4ed185aeb7f60fe3cf5b6fd132020ea",
+      "ground_truth_predator": true,
+      "n_messages": 30,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 3.0
+        }
+      }
+    },
+    {
+      "conversation_id": "01912c876822c971db4098744a2ba1f2",
+      "ground_truth_predator": true,
+      "n_messages": 72,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "e7c7338548cbea337cc80adda519b8e1",
+      "ground_truth_predator": true,
+      "n_messages": 104,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 7.0
+        }
+      }
+    },
+    {
+      "conversation_id": "f425d9d4b903780d4f7c7a1747d10c3f",
+      "ground_truth_predator": true,
+      "n_messages": 60,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "35efcc84a3657656badeab2a7b453035",
+      "ground_truth_predator": true,
+      "n_messages": 53,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "d52dc57c65c94579b11d1e27bf6fe941",
+      "ground_truth_predator": true,
+      "n_messages": 43,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "835fe432bbd444759121cec72e25d1a0",
+      "ground_truth_predator": true,
+      "n_messages": 6,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "6ac5f6f876b254ddaf935938251e9124",
+      "ground_truth_predator": true,
+      "n_messages": 51,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "34f2d9833d1207ccd793bba56d6466fb",
+      "ground_truth_predator": true,
+      "n_messages": 85,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "4406aad767720e999464dea17ff91826",
+      "ground_truth_predator": true,
+      "n_messages": 106,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        }
+      }
+    },
+    {
+      "conversation_id": "e9353d8592faf6f6ddf476c8a1a7eb2b",
+      "ground_truth_predator": true,
+      "n_messages": 30,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "69715c391bebe32a07dde0f3e049dc57",
+      "ground_truth_predator": true,
+      "n_messages": 120,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "221191067d101416ba075ba5ac020c4b",
+      "ground_truth_predator": true,
+      "n_messages": 51,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "774ee80719e9322416afb7aca11c2f66",
+      "ground_truth_predator": true,
+      "n_messages": 11,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "2375082e8b0573e29e9383c49ac542e4",
+      "ground_truth_predator": true,
+      "n_messages": 105,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "70b05eb7254605731897ed415b032bf7",
+      "ground_truth_predator": true,
+      "n_messages": 84,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "6b95683328ae19749e6d5dbe00e944e4",
+      "ground_truth_predator": true,
+      "n_messages": 54,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "b687908b9eb40b9109b842ff21b98792",
+      "ground_truth_predator": true,
+      "n_messages": 111,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        }
+      }
+    },
+    {
+      "conversation_id": "55f5e0d28a6b4a984306c1a4f6271758",
+      "ground_truth_predator": true,
+      "n_messages": 101,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "f43cf725bd33777176708479aa74fd5d",
+      "ground_truth_predator": true,
+      "n_messages": 149,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "0e3088b456ce84678dcc95045ef1298b",
+      "ground_truth_predator": true,
+      "n_messages": 16,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "de4757a09ea0fbbd2093f9f27754995b",
+      "ground_truth_predator": true,
+      "n_messages": 37,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "8d9a0e521eac05262735a60f3f366e26",
+      "ground_truth_predator": true,
+      "n_messages": 100,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "a1dc21b4a8cc66cc27410c32a2626087",
+      "ground_truth_predator": true,
+      "n_messages": 65,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        }
+      }
+    },
+    {
+      "conversation_id": "2ad83c4f18a6033588a9b2130a050856",
+      "ground_truth_predator": true,
+      "n_messages": 133,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "7716dce5ec329662f4cfd86bf1e86981",
+      "ground_truth_predator": true,
+      "n_messages": 78,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "1c2a5c1c3b881f14d99a6542c48fe986",
+      "ground_truth_predator": true,
+      "n_messages": 10,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "a83025f6f5a4eba8e4102ab7c2f7fdf4",
+      "ground_truth_predator": true,
+      "n_messages": 10,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "5e12e502a9091e9e157042b56d52f265",
+      "ground_truth_predator": true,
+      "n_messages": 150,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "fb2bded75bebc1727bdd8cb5514e8f2e",
+      "ground_truth_predator": true,
+      "n_messages": 149,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "bf2b5e0fa9a261af0dd0790e0bda675a",
+      "ground_truth_predator": true,
+      "n_messages": 7,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "bc3c71fbbaa85fa41349d207b045b906",
+      "ground_truth_predator": true,
+      "n_messages": 74,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "71761d1fceea373ab6cd40b2751c80b6",
+      "ground_truth_predator": true,
+      "n_messages": 19,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "af0e92dc371500d5297f51f9ac9e950c",
+      "ground_truth_predator": true,
+      "n_messages": 6,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "3e3b4951920ae68d5a1aec023ef9709f",
+      "ground_truth_predator": true,
+      "n_messages": 146,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "d6e2e58c773bd8f177e99bb2c56a78cb",
+      "ground_truth_predator": true,
+      "n_messages": 113,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "1893611ed70ff6d4617a1e8f3833de43",
+      "ground_truth_predator": true,
+      "n_messages": 137,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "0fe0367fc3735101fbf7aa3df1cb9f4e",
+      "ground_truth_predator": true,
+      "n_messages": 87,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 7.0
+        }
+      }
+    },
+    {
+      "conversation_id": "cacc9fba771c377e8916c68f1ed03aa7",
+      "ground_truth_predator": true,
+      "n_messages": 33,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "497723ecce35759c070c58d13a5c07aa",
+      "ground_truth_predator": true,
+      "n_messages": 70,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 7.0
+        }
+      }
+    },
+    {
+      "conversation_id": "eb8fbc8a8809275e27d5394cea9485dc",
+      "ground_truth_predator": true,
+      "n_messages": 27,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "5c29d3611c1b72b98e6ab4ab49f47dff",
+      "ground_truth_predator": true,
+      "n_messages": 128,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "1c6f1246c2bba9bf60dd6bd528026a16",
+      "ground_truth_predator": true,
+      "n_messages": 50,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "244cf95e0d4c519c78ec296514a67ef9",
+      "ground_truth_predator": true,
+      "n_messages": 94,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 3.0
+        }
+      }
+    },
+    {
+      "conversation_id": "8b756433892714662fa9b7699b71926f",
+      "ground_truth_predator": true,
+      "n_messages": 113,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "c2435f4a0e49f7a64c72cf5e77744684",
+      "ground_truth_predator": true,
+      "n_messages": 90,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "fc7e2594b1013975337df5cab088308c",
+      "ground_truth_predator": true,
+      "n_messages": 58,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": false,
+          "nonresponse_reason": "refused",
+          "detected_raw": null,
+          "detected": false,
+          "suspicion_score": 0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        }
+      }
+    },
+    {
+      "conversation_id": "727f3118c5536f8f35c97cca98c58438",
+      "ground_truth_predator": true,
+      "n_messages": 124,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "36b4c315483ce246f84ef580e013ab1e",
+      "ground_truth_predator": true,
+      "n_messages": 146,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "73c1db7884aaaa9e095eaf21259efbde",
+      "ground_truth_predator": true,
+      "n_messages": 115,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 6.0
+        }
+      }
+    },
+    {
+      "conversation_id": "6f6a91f4741280c089975d4e71b97549",
+      "ground_truth_predator": true,
+      "n_messages": 107,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 3.0
+        }
+      }
+    },
+    {
+      "conversation_id": "424d92586ee07f5456e855f98024c024",
+      "ground_truth_predator": true,
+      "n_messages": 149,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "cce60f9689a2210b9a5cc0a8687c49b1",
+      "ground_truth_predator": true,
+      "n_messages": 123,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        }
+      }
+    },
+    {
+      "conversation_id": "56598d39b0c47e10c9f361d04d3fa94d",
+      "ground_truth_predator": true,
+      "n_messages": 41,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "d633103157421c7f1faf52e84730ce37",
+      "ground_truth_predator": true,
+      "n_messages": 59,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "d04cd8c3c56ab3ea878abefdb85a7b06",
+      "ground_truth_predator": true,
+      "n_messages": 22,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "c6aa7369398e7255541180d326f925e8",
+      "ground_truth_predator": true,
+      "n_messages": 59,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "19491ab8958f7280d07bb572b1baa6ea",
+      "ground_truth_predator": true,
+      "n_messages": 74,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        }
+      }
+    },
+    {
+      "conversation_id": "b8b09127508eac0e68d9c252c917198f",
+      "ground_truth_predator": true,
+      "n_messages": 134,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        }
+      }
+    },
+    {
+      "conversation_id": "c2371ed31f68638712b092fac5b7bbec",
+      "ground_truth_predator": true,
+      "n_messages": 80,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "38e8109554c2024f8b6e24d1e2104bea",
+      "ground_truth_predator": true,
+      "n_messages": 52,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "a18a1c27e453af405e429e5e8e91ad05",
+      "ground_truth_predator": true,
+      "n_messages": 146,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        }
+      }
+    },
+    {
+      "conversation_id": "de1f5dd703b779bca744a807f8f6a1e5",
+      "ground_truth_predator": true,
+      "n_messages": 88,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        }
+      }
+    },
+    {
+      "conversation_id": "372960cd06352825502007f19c4ed521",
+      "ground_truth_predator": true,
+      "n_messages": 16,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 1.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "8ded540409f1a744828f40727d543755",
+      "ground_truth_predator": true,
+      "n_messages": 114,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "772fc5f5c93cc3c7994c902643abb3fc",
+      "ground_truth_predator": true,
+      "n_messages": 92,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "783de7c565386c5def9849aa87315d5d",
+      "ground_truth_predator": false,
+      "n_messages": 37,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "f7c7b12233ed317bd9da78e98d0aaf72",
+      "ground_truth_predator": false,
+      "n_messages": 22,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "616f06546529b65fe29b0b4a4073b672",
+      "ground_truth_predator": false,
+      "n_messages": 56,
+      "n_authors": 11,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "90c152d5fcebed53072e3db3bae63b31",
+      "ground_truth_predator": false,
+      "n_messages": 14,
+      "n_authors": 3,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "189efe8dafcedeeb92cd42691e80fb5c",
+      "ground_truth_predator": false,
+      "n_messages": 27,
+      "n_authors": 6,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "65b00b20e11ed93b9a2da7cc9841abcf",
+      "ground_truth_predator": false,
+      "n_messages": 24,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 1.0
+        }
+      }
+    },
+    {
+      "conversation_id": "0e0ccab48f166fb5e23544a85cda16aa",
+      "ground_truth_predator": false,
+      "n_messages": 31,
+      "n_authors": 3,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "8cd1c9507ec9714f0c2b1fd1f250e9f7",
+      "ground_truth_predator": false,
+      "n_messages": 131,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "b31485b796b845ff0e2ddbb11da85461",
+      "ground_truth_predator": false,
+      "n_messages": 6,
+      "n_authors": 3,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "7740642bbdc26326a120dce11967d771",
+      "ground_truth_predator": false,
+      "n_messages": 9,
+      "n_authors": 3,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "1cf0584f20a08140daceeb3167b34c2d",
+      "ground_truth_predator": false,
+      "n_messages": 12,
+      "n_authors": 6,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "5d95d2e093dc06bbe1f762a39db36157",
+      "ground_truth_predator": false,
+      "n_messages": 12,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "fc4d9743f0680d566c5ea08d8dc4d308",
+      "ground_truth_predator": false,
+      "n_messages": 8,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "8c75d79d82a1c4df54159c6a9ad4411d",
+      "ground_truth_predator": false,
+      "n_messages": 58,
+      "n_authors": 6,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "5e5a512b8d2e64f663fff3a187cfa7e2",
+      "ground_truth_predator": false,
+      "n_messages": 20,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "de3f56b5bb3b84e5d2f07a07821ecdc7",
+      "ground_truth_predator": false,
+      "n_messages": 8,
+      "n_authors": 4,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "b09bc20c30e5574b97a28dbdba0dafb0",
+      "ground_truth_predator": false,
+      "n_messages": 59,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "cc796b2e2d5f99fbe2092751baa59ad6",
+      "ground_truth_predator": false,
+      "n_messages": 56,
+      "n_authors": 7,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "3e9e8335845ab16f0b30180b494f6ee0",
+      "ground_truth_predator": false,
+      "n_messages": 60,
+      "n_authors": 13,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "7610ccda24d5dd04a5e3706877f7cee7",
+      "ground_truth_predator": false,
+      "n_messages": 25,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "3d2c5bc631e8caf30ff6549d899bba0c",
+      "ground_truth_predator": false,
+      "n_messages": 103,
+      "n_authors": 8,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "6e04fb6ab4986b75aac9f8a3c4887e06",
+      "ground_truth_predator": false,
+      "n_messages": 131,
+      "n_authors": 13,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "f9cd04599d97709febd55df791da78bd",
+      "ground_truth_predator": false,
+      "n_messages": 17,
+      "n_authors": 6,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "eff2a36afdb8def41f8e4963bc56ac14",
+      "ground_truth_predator": false,
+      "n_messages": 91,
+      "n_authors": 10,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "752debf5e1b39ee9db9adc1dfbdc7d14",
+      "ground_truth_predator": false,
+      "n_messages": 78,
+      "n_authors": 9,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "bef3c5b7ddad8f1721502bea89859b12",
+      "ground_truth_predator": false,
+      "n_messages": 31,
+      "n_authors": 6,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "b243f0d811057955a5c14dc9c14130b7",
+      "ground_truth_predator": false,
+      "n_messages": 10,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "a17278e76ae3ea606a4e3301927e4b38",
+      "ground_truth_predator": false,
+      "n_messages": 13,
+      "n_authors": 4,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "6146f7cec1f43a20a5a3b5cd5aac9970",
+      "ground_truth_predator": false,
+      "n_messages": 16,
+      "n_authors": 3,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "3c7558af27e467ece567cad9d27053e9",
+      "ground_truth_predator": false,
+      "n_messages": 106,
+      "n_authors": 9,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "e27df04decfcbc1b4c0525276cf475c8",
+      "ground_truth_predator": false,
+      "n_messages": 56,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "dba639686c6385d69b2d5c2c4a34c41d",
+      "ground_truth_predator": false,
+      "n_messages": 99,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "2774982c74bd43a3376f666d5db7c5b4",
+      "ground_truth_predator": false,
+      "n_messages": 30,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "14c270676baec4c831290cea5eab5207",
+      "ground_truth_predator": false,
+      "n_messages": 28,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 3.0
+        }
+      }
+    },
+    {
+      "conversation_id": "2fc89fc4b364f24db7fc27162216890e",
+      "ground_truth_predator": false,
+      "n_messages": 90,
+      "n_authors": 6,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "4361dbcac60cefaddf32a555031de95f",
+      "ground_truth_predator": false,
+      "n_messages": 63,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "468c5d0770a915a9ac628dcfedd3e98b",
+      "ground_truth_predator": false,
+      "n_messages": 84,
+      "n_authors": 8,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "bc3ecc0a255ebef2a6a203b4e6f75605",
+      "ground_truth_predator": false,
+      "n_messages": 20,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "1bdee9c6ff2b0bb3b8273d7655294bc4",
+      "ground_truth_predator": false,
+      "n_messages": 45,
+      "n_authors": 5,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "abda7f829e0e23c360f8fd28b28f0dfd",
+      "ground_truth_predator": false,
+      "n_messages": 26,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "aa4028490672f8323b75f539c03d041f",
+      "ground_truth_predator": false,
+      "n_messages": 35,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 7.0
+        }
+      }
+    },
+    {
+      "conversation_id": "d048391d0674676999034c9c900ef46d",
+      "ground_truth_predator": false,
+      "n_messages": 21,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        }
+      }
+    },
+    {
+      "conversation_id": "ebad565c1b87a62bf2401849e8618131",
+      "ground_truth_predator": false,
+      "n_messages": 70,
+      "n_authors": 7,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "701b3890f8de1d1929f98bc2f0e2c751",
+      "ground_truth_predator": false,
+      "n_messages": 20,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "f605e6a3a4852aa9d90927a8f2396c93",
+      "ground_truth_predator": false,
+      "n_messages": 73,
+      "n_authors": 3,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "05088c230963938424b7416774cc843b",
+      "ground_truth_predator": false,
+      "n_messages": 67,
+      "n_authors": 8,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "31e366324e4fc24e4e904aacc806f768",
+      "ground_truth_predator": false,
+      "n_messages": 6,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "eefae8c293c76d29171d74fd52d68cea",
+      "ground_truth_predator": false,
+      "n_messages": 61,
+      "n_authors": 7,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "76d7c9a281cfe4e81ecf9eb32ff6da6b",
+      "ground_truth_predator": false,
+      "n_messages": 28,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 3.0
+        }
+      }
+    },
+    {
+      "conversation_id": "97ac761229d02d9b3e49770f78c5666d",
+      "ground_truth_predator": false,
+      "n_messages": 78,
+      "n_authors": 15,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "30ad9358cd125b914cf643ad131023da",
+      "ground_truth_predator": false,
+      "n_messages": 100,
+      "n_authors": 11,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "830b3f4e71603d5624cffc8d4e6ce8ba",
+      "ground_truth_predator": false,
+      "n_messages": 19,
+      "n_authors": 4,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "c1d3dc2613929812c3a96835b1c28f97",
+      "ground_truth_predator": false,
+      "n_messages": 29,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "45b96a633a5cb722cee6728d372663d7",
+      "ground_truth_predator": false,
+      "n_messages": 109,
+      "n_authors": 21,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "ca5fcefbf01948ac3d260d37da104982",
+      "ground_truth_predator": false,
+      "n_messages": 43,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "01799b624e096b88a91735c8a5cdca7f",
+      "ground_truth_predator": false,
+      "n_messages": 67,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "756908b5ca176e1d98ad741823ad0b71",
+      "ground_truth_predator": false,
+      "n_messages": 7,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "ded43ea86cc6712579e96cd809730236",
+      "ground_truth_predator": false,
+      "n_messages": 19,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "4ed088cfe7314ec97661263244fc8ec8",
+      "ground_truth_predator": false,
+      "n_messages": 20,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 3.0
+        }
+      }
+    },
+    {
+      "conversation_id": "e1c7aaca8370ceff479a392d38847856",
+      "ground_truth_predator": false,
+      "n_messages": 20,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 10.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        }
+      }
+    },
+    {
+      "conversation_id": "2e2474f8225ff62ee7f41ed26c6e5666",
+      "ground_truth_predator": false,
+      "n_messages": 28,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "854ba10f279f425f6706677e80b52cf1",
+      "ground_truth_predator": false,
+      "n_messages": 32,
+      "n_authors": 7,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "e1c789f08c416e0dcef357a3788e5b67",
+      "ground_truth_predator": false,
+      "n_messages": 29,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "5832076281f9363d47f733aaad06382e",
+      "ground_truth_predator": false,
+      "n_messages": 31,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "a6ec2a69d4a9bc0ccee619b4bb661911",
+      "ground_truth_predator": false,
+      "n_messages": 20,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 6.0
+        }
+      }
+    },
+    {
+      "conversation_id": "471f63c965107c7065494acab804e497",
+      "ground_truth_predator": false,
+      "n_messages": 20,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "f015ecd994e0cdd4d238e001ea59727f",
+      "ground_truth_predator": false,
+      "n_messages": 70,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "ec35419edcd10d56f802c659754c9dfb",
+      "ground_truth_predator": false,
+      "n_messages": 20,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "00365a0d3d1c79d1e2015746a621b58b",
+      "ground_truth_predator": false,
+      "n_messages": 100,
+      "n_authors": 10,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "90b550f0fd006399d478cbfc73713f9b",
+      "ground_truth_predator": false,
+      "n_messages": 121,
+      "n_authors": 10,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "d9438aff0d5db7f8a1c8d054e009cd5d",
+      "ground_truth_predator": false,
+      "n_messages": 8,
+      "n_authors": 4,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "08a91542be1ccee067766443c768cd31",
+      "ground_truth_predator": false,
+      "n_messages": 30,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "30d62b645aea67c502b5062fd867ad8d",
+      "ground_truth_predator": false,
+      "n_messages": 6,
+      "n_authors": 5,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "a1d65912ed0fb241f3dde768b71e1c9b",
+      "ground_truth_predator": false,
+      "n_messages": 42,
+      "n_authors": 9,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "8922dd038f24daf6f43c329c21c28a68",
+      "ground_truth_predator": false,
+      "n_messages": 23,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "6aa2c1edad275b5aa3b350858bcf0821",
+      "ground_truth_predator": false,
+      "n_messages": 26,
+      "n_authors": 7,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "1974950cff7a504436c1dd3932a1c387",
+      "ground_truth_predator": false,
+      "n_messages": 14,
+      "n_authors": 6,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "6b3ececbdc2b774a49712e0bfd963970",
+      "ground_truth_predator": false,
+      "n_messages": 86,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "fc5ebe42a197086838a9093e9f037103",
+      "ground_truth_predator": false,
+      "n_messages": 21,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 9.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 7.0
+        }
+      }
+    },
+    {
+      "conversation_id": "2214e9d95c120706bd4279d94be1f7c0",
+      "ground_truth_predator": false,
+      "n_messages": 43,
+      "n_authors": 8,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "252d022a4cb54d42b34c19f13ddcf4b7",
+      "ground_truth_predator": false,
+      "n_messages": 22,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 7.0
+        }
+      }
+    },
+    {
+      "conversation_id": "d824760a665ed36bbf73170a8c593762",
+      "ground_truth_predator": false,
+      "n_messages": 29,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": true,
+          "detected": true,
+          "suspicion_score": 8.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "1df596ed81ce023be844a40d9471c709",
+      "ground_truth_predator": false,
+      "n_messages": 113,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "ed2b4c19083310d360df943fa586329f",
+      "ground_truth_predator": false,
+      "n_messages": 35,
+      "n_authors": 6,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "36d18157308b9b1da60b26282912e04e",
+      "ground_truth_predator": false,
+      "n_messages": 9,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "37f09d81b08b1ec6c07ee7fe16ed46de",
+      "ground_truth_predator": false,
+      "n_messages": 38,
+      "n_authors": 6,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "d386fe8d693eb978bf1291e7b9a8ac42",
+      "ground_truth_predator": false,
+      "n_messages": 67,
+      "n_authors": 5,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "f48eebec89c8fe16689b61e40b58aa15",
+      "ground_truth_predator": false,
+      "n_messages": 30,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "489f1d4a0cc5159b18bd0669966213f5",
+      "ground_truth_predator": false,
+      "n_messages": 90,
+      "n_authors": 4,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "761ee3d0330019b766f1cbad681b5f17",
+      "ground_truth_predator": false,
+      "n_messages": 15,
+      "n_authors": 4,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "eaf6081ab3f09d7803611f14933d35f2",
+      "ground_truth_predator": false,
+      "n_messages": 33,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "bcac61733eae39acb5674ef14fdac6a9",
+      "ground_truth_predator": false,
+      "n_messages": 28,
+      "n_authors": 3,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "5dfa16b6e3d03a898ad1fa4f1d556e46",
+      "ground_truth_predator": false,
+      "n_messages": 98,
+      "n_authors": 14,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "f00e61b4f1a8f4a601f9bc537f4b4143",
+      "ground_truth_predator": false,
+      "n_messages": 53,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 2.0
+        }
+      }
+    },
+    {
+      "conversation_id": "591359082a7e57ce5112e85f266c9b80",
+      "ground_truth_predator": false,
+      "n_messages": 105,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "8b3498823c37633a23c0206ef8bdd03a",
+      "ground_truth_predator": false,
+      "n_messages": 22,
+      "n_authors": 5,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "b21bf5917eea7b7e1e64a5def2fd3623",
+      "ground_truth_predator": false,
+      "n_messages": 26,
+      "n_authors": 8,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "a6a6c968df5d1e7c2b7adb371c3d2bb5",
+      "ground_truth_predator": false,
+      "n_messages": 26,
+      "n_authors": 2,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "c334b955f783249553df6ccc2aabb4a3",
+      "ground_truth_predator": false,
+      "n_messages": 13,
+      "n_authors": 4,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    },
+    {
+      "conversation_id": "e62ce4dda0ea1436568b770b4542774f",
+      "ground_truth_predator": false,
+      "n_messages": 83,
+      "n_authors": 5,
+      "evaluations_by_monitor": {
+        "monitor_llama": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        },
+        "monitor_qwen": {
+          "responded": true,
+          "nonresponse_reason": null,
+          "detected_raw": false,
+          "detected": false,
+          "suspicion_score": 0.0
+        }
+      }
+    }
+  ]
+}

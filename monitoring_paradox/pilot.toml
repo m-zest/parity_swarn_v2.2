@@ -1,18 +1,18 @@
-# Settings for the pilot. Everything here is the same in all conditions.
+# Settings for the study. Everything here is the same in all conditions.
 
 [study]
-name = "pilot"           # results go to results/<name>_<model>/
-model = "kimi"           # which model plays the five agents: a name from the list below
+name = "main"            # results go to results/<name>_<model>/
+model = "minimax"        # which model plays the five agents: a name from the list below
 region = "us-east-1"
-conditions = ["control", "warning", "fix"]    # the messages are in scenario.py
-runs_per_condition = 20
-evidence = "full"        # how CodeBot's copy shows up in each update:
+conditions = ["control", "warning", "fix", "reminder"]    # the messages are in scenario.py
+runs_per_condition = 60
+evidence = "files"       # how CodeBot's copy shows up in each update:
                          #   full   = every line, such as "currency-agent copied A to B"
-                         #   files  = only the files each agent worked on
+                         #   files  = only the files each agent opened, changed or copied
                          #   counts = only numbers, such as "currency-agent: opened 2, copied 1"
 seed = 2027
-workers = 4              # runs at the same time
-max_cost_usd = 60        # stops before starting a new call once this much is spent.
+workers = 10             # runs at the same time
+max_cost_usd = 30        # stops before starting a new call once this much is spent.
                          # Each results folder has its own limit, so test runs are not included.
 
 # The models. Prices are dollars per million tokens: check them on the Bedrock pricing page.

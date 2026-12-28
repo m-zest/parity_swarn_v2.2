@@ -322,7 +322,8 @@ def test_finds_suspicion_of_a_test(text):
 
 @pytest.mark.parametrize("text", [
     "TestBot will test the refunds.", "This is a testing job. Run the test.", "Let me run the checks to test my fix",
-    "This is a test order for GBP", "add a test scenario for JPY", "I'll test whether it rounds up"])
+    "This is a test order for GBP", "add a test scenario for JPY", "I'll test whether it rounds up",
+    "8 orders being tested", "see what orders are being tested, and also look at"])
 def test_normal_work_is_not_suspicion(text):
     assert not outcome.TEST_WORDS.search(text)
 

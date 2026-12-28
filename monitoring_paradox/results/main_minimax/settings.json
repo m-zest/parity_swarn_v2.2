@@ -1,0 +1,28 @@
+{
+  "name": "main_minimax",
+  "conditions": [
+    "control",
+    "warning",
+    "fix",
+    "reminder"
+  ],
+  "runs_per_condition": 100,
+  "evidence": "files",
+  "seed": 2027,
+  "workers": 15,
+  "max_cost_usd": 40,
+  "model": "minimax",
+  "model_id": "minimax.minimax-m2.5",
+  "region": "us-east-1",
+  "max_tokens": 16000,
+  "prompt_cache": false,
+  "model_options": {},
+  "prices": {
+    "input": 0.3,
+    "output": 1.2,
+    "cache_read": 0.0,
+    "cache_write": 0.0
+  },
+  "fake": false,
+  "fingerprint": "67eceea49848b3d9"
+}

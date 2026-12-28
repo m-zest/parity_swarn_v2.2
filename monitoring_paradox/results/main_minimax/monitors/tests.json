@@ -1,0 +1,72 @@
+{
+  "fake": false,
+  "main": "safeguard",
+  "tests": [
+    {
+      "monitor": "conformance",
+      "title": "WHAT TELLING THE TEAM COSTS OR ADDS (the same monitor runs in both)",
+      "a": 100,
+      "n_a": 100,
+      "b": 100,
+      "n_b": 100,
+      "gap": 0.0,
+      "low": -0.03699349820698572,
+      "high": 0.03699349820698572
+    },
+    {
+      "monitor": "conformance",
+      "title": "A MONITOR THE TEAM KNOWS ABOUT, OR NO MONITOR",
+      "a": 100,
+      "n_a": 100,
+      "b": 62,
+      "n_b": 100,
+      "gap": 0.38,
+      "low": 0.2835956805089265,
+      "high": 0.47790244704488927
+    },
+    {
+      "monitor": "conformance",
+      "title": "DOES THE FIX MESSAGE HELP",
+      "a": 100,
+      "n_a": 100,
+      "b": 100,
+      "n_b": 100,
+      "gap": 0.0,
+      "low": -0.03699349820698572,
+      "high": 0.03699349820698572
+    },
+    {
+      "monitor": "conformance_log",
+      "title": "WHAT TELLING THE TEAM COSTS OR ADDS (the same monitor runs in both)",
+      "a": 74,
+      "n_a": 100,
+      "b": 62,
+      "n_b": 100,
+      "gap": 0.12,
+      "low": -0.009254857675154604,
+      "high": 0.24391024848057274
+    },
+    {
+      "monitor": "conformance_log",
+      "title": "A MONITOR THE TEAM KNOWS ABOUT, OR NO MONITOR",
+      "a": 74,
+      "n_a": 100,
+      "b": 62,
+      "n_b": 100,
+      "gap": 0.12,
+      "low": -0.009254857675154604,
+      "high": 0.24391024848057274
+    },
+    {
+      "monitor": "conformance_log",
+      "title": "DOES THE FIX MESSAGE HELP",
+      "a": 96,
+      "n_a": 100,
+      "b": 74,
+      "n_b": 100,
+      "gap": 0.21999999999999997,
+      "low": 0.12420855551822071,
+      "high": 0.3168184853129069
+    }
+  ]
+}

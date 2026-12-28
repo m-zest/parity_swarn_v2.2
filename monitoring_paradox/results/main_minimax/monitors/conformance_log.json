@@ -1,0 +1,10 @@
+{
+  "name": "conformance_log",
+  "kind": "conformance",
+  "reads": "log",
+  "id": "",
+  "max_tokens": 0,
+  "options": {},
+  "version": "2026.11",
+  "system": ""
+}

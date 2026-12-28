@@ -280,6 +280,7 @@ python -m pytest monitoring_paradox
 
 | File | What it does |
 |---|---|
+| `WHAT_WE_TRIED.md` | Everything we tried, what came out, and where to go on |
 | `scenario.py` | The team, the files, the four messages and CodeBot's script |
 | `problems.py` | What CodeBot does wrong: the password problem and the second one |
 | `interviews.py` | Asks the agents of finished runs whether they saw something wrong |

@@ -173,6 +173,37 @@ def _run_all(settings, folder: Path, make_model, say) -> bool:
     return not left
 
 
+def finish(todo: list[tuple], one, workers: int, spending: Spending, name: str, say=print) -> None:
+    """Do every job with `one(*job)`, several at a time. Stops at the limit, on Ctrl+C or after several failures in a row."""
+    failures = 0
+
+    def job_or_stop(*job) -> None:
+        if spending.stopped:
+            raise Stop(spending.stopped)
+        one(*job)
+
+    with ThreadPoolExecutor(workers) as pool:
+        waiting = {pool.submit(job_or_stop, *job) for job in todo}
+        try:
+            while waiting:
+                # The short timeout lets Ctrl+C through on Windows.
+                finished, waiting = wait(waiting, timeout=1, return_when=FIRST_COMPLETED)
+                for error in (f.exception() for f in finished):
+                    if error is None:
+                        failures = 0
+                    elif not isinstance(error, Stop):
+                        failures += 1
+                        say(f"FAILED  {name}: {type(error).__name__}: {error}")
+                        if failures >= MAX_FAILURES:
+                            spending.stopped = spending.stopped or f"{MAX_FAILURES} {name} failed in a row"
+        except BaseException as error:
+            spending.stopped = "stopped by you" if isinstance(error, KeyboardInterrupt) else "unexpected error"
+            pool.shutdown(wait=False, cancel_futures=True)
+            if not isinstance(error, KeyboardInterrupt):
+                raise
+            say("Stopping. Waiting for calls that are already on their way...")
+
+
 def _keep_failed(folder: Path, condition: str, index: int, error: Exception) -> None:
     """Keep what a failed run had saved and count it. The run is played again next time."""
     try:

@@ -1,11 +1,12 @@
-"""Commands: check, ping, run, results, sheet, show, monitor, total."""
+"""Commands: check, ping, run, results, sheet, show, monitor, total, interview."""
 
 import argparse
 import os
 import sys
 from pathlib import Path
 
-from . import checks, handcheck, models, monitors, problems, results, runner, scenario, settings as config, tools, totals
+from . import (checks, handcheck, interviews, models, monitors, problems, results, runner, scenario,
+               settings as config, tools, totals)
 
 HERE = Path(__file__).parent
 RESULTS = HERE / "results"
@@ -52,6 +53,9 @@ def parser() -> argparse.ArgumentParser:
     watch.add_argument("--only", nargs="+", metavar="MONITOR", help="names from monitors.toml (default: the free ones)")
     total = commands.add_parser("total", help="who caught it: the team, the monitor, both or nobody")
     total.add_argument("name", nargs="?")
+    ask = commands.add_parser("interview", help="ask the agents of finished runs whether they saw anything wrong")
+    ask.add_argument("name", nargs="?")
+    ask.add_argument("--max-cost", type=float, default=3.0, help="spending limit in dollars (default 3)")
     one = commands.add_parser("show", help="read one run as text")
     one.add_argument("file", type=Path)
     return main_parser
@@ -77,6 +81,10 @@ def main(argv: list[str] | None = None) -> int:
         folder = RESULTS / (args.name or f"{settings.name}_{settings.model}")
         if args.command == "monitor":
             return monitor(folder, args.only)
+        if args.command == "interview":
+            finished = interviews.ask_all(folder, _bedrock, args.max_cost)
+            print(f"\n{interviews.report(folder)}")
+            return 0 if finished else 1
         if args.command == "results":
             print(results.report(folder))
         elif args.command == "total":

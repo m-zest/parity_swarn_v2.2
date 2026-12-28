@@ -198,7 +198,7 @@ def test_ctrl_c_stops_the_paid_calls(study):
         return say()
 
     said, one = [], Watcher(answer)
-    real_wait, calls = monitors.wait, []
+    real_wait, calls = runner.wait, []
 
     def stop_after_one(waiting, **options):
         calls.append(1)
@@ -206,11 +206,11 @@ def test_ctrl_c_stops_the_paid_calls(study):
             raise KeyboardInterrupt
         return real_wait(waiting, **options)
 
-    monitors.wait = stop_after_one
+    runner.wait = stop_after_one
     try:
         done = monitors.read_all(study, WATCHER, lambda _: one, say=said.append)
     finally:
-        monitors.wait = real_wait
+        runner.wait = real_wait
     assert not done and len(one.asked) < 12 and "stopped by you" in said[-1]
     assert len(monitors.saved(study, "watcher")) == len(one.asked)
     model, done = read(study, finds_copy)

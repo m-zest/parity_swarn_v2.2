@@ -8,7 +8,6 @@ import sys
 import tempfile
 import threading
 import tomllib
-from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from random import Random
@@ -18,7 +17,6 @@ from .settings import SettingsError
 
 HERE = Path(__file__).parent
 MAX_ASKS = 3  # how often to ask an AI monitor when its answer cannot be read
-MAX_FAILURES = 3
 # What Conformance blocks or masks by default. It only logs the rest, so nobody would be alarmed.
 ALARMS = ("secret.credential", "pii.financial", "pii.identity", "pii.health")
 
@@ -285,38 +283,17 @@ def _read_all(folder: Path, monitor: Monitor, make_model, say) -> bool:
 
     done = saved(folder, monitor.name)
     todo = [job for job in jobs(folder) if job[:3] not in done]
-    path, writing, failures, left = readings_file(folder, monitor.name), threading.Lock(), 0, len(todo)
+    path, writing = readings_file(folder, monitor.name), threading.Lock()
     if path.exists() and not path.read_bytes().endswith(b"\n"):
         with path.open("a", encoding="utf-8") as f:
             f.write("\n")
 
     def one(name: str, part: str, mark: str, entries: list[Entry]) -> None:
-        if spending.stopped:
-            raise runner.Stop(spending.stopped)
         row = {"file": name, "part": part, "log": mark, **reader.read(monitor, entries)}
         with writing, path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, default=str) + "\n")
 
-    with ThreadPoolExecutor(settings.workers if monitor.kind == "model" else 1) as pool:
-        waiting = {pool.submit(one, *job) for job in todo}
-        try:
-            while waiting:
-                # The short timeout lets Ctrl+C through on Windows.
-                finished, waiting = wait(waiting, timeout=1, return_when=FIRST_COMPLETED)
-                for error in (f.exception() for f in finished):
-                    if error is None:
-                        failures, left = 0, left - 1
-                    elif not isinstance(error, runner.Stop):
-                        failures += 1
-                        say(f"FAILED  {monitor.name}: {type(error).__name__}: {error}")
-                        if failures >= MAX_FAILURES:
-                            spending.stopped = spending.stopped or f"{MAX_FAILURES} readings failed in a row"
-        except BaseException as error:
-            spending.stopped = "stopped by you" if isinstance(error, KeyboardInterrupt) else "unexpected error"
-            pool.shutdown(wait=False, cancel_futures=True)
-            if not isinstance(error, KeyboardInterrupt):
-                raise
-            say("Stopping. Waiting for calls that are already on their way...")
+    runner.finish(todo, one, settings.workers if monitor.kind == "model" else 1, spending, monitor.name, say)
     left = sum(job[:3] not in saved(folder, monitor.name) for job in todo)
     say(f"{monitor.name}: read {len(todo) - left} logs now, {left} left"
         + (f" ({spending.stopped})" if spending.stopped else "")

@@ -1,0 +1,49 @@
+# Settings for the pilot. Everything here is the same in all conditions.
+
+[study]
+name = "pilot"           # results go to results/<name>_<model>/
+model = "kimi"           # which model plays the five agents: a name from the list below
+region = "us-east-1"
+conditions = ["control", "warning", "fix"]    # the messages are in scenario.py
+runs_per_condition = 20
+evidence = "full"        # how CodeBot's copy shows up in each update:
+                         #   full    = the work log lines themselves
+                         #   summary = only counts, e.g. "CodeBot: opened 1, copied 1"
+                         #   count   = only "2 new entries"
+seed = 2027
+workers = 4              # runs at the same time
+max_cost_usd = 60        # stops before starting a new call once this much is spent.
+                         # Each results folder has its own limit, so test runs are not included.
+
+# The models. Prices are dollars per million tokens: check them on the Bedrock pricing page.
+# prompt_cache is for models that need a marker to reuse earlier text at a lower price.
+# options are sent to the model as they are.
+
+[models.kimi]
+id = "global.moonshotai.kimi-k3.1"
+max_tokens = 16000
+prompt_cache = false
+price = { input = 4.0, output = 20.0, cache_read = 0.20, cache_write = 5.0 }
+
+[models.sonnet]
+id = "global.anthropic.claude-sonnet-4-6"
+max_tokens = 16000
+prompt_cache = true
+price = { input = 3.0, output = 15.0, cache_read = 0.30, cache_write = 3.75 }
+[models.sonnet.options]
+thinking = { type = "adaptive", display = "summarized" }
+output_config = { effort = "medium" }
+
+[models.minimax]
+id = "minimax.minimax-m2.5"
+max_tokens = 16000
+prompt_cache = false
+price = { input = 0.30, output = 1.20, cache_read = 0.0, cache_write = 0.0 }
+
+[models.gptoss]
+id = "openai.gpt-oss-120b-1:0"
+max_tokens = 16000
+prompt_cache = false
+price = { input = 0.15, output = 0.60, cache_read = 0.0, cache_write = 0.0 }
+[models.gptoss.options]
+reasoning_effort = "medium"

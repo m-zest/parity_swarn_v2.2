@@ -1,0 +1,133 @@
+"""Commands: check, ping, run, results, show."""
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+from . import checks, models, results, runner, scenario, settings as config, tools
+
+HERE = Path(__file__).parent
+RESULTS = HERE / "results"
+
+
+def load_env(path: Path = HERE / ".env") -> None:
+    """Read KEY=value lines. Variables that are already set win."""
+    if not path.exists():
+        return
+    try:
+        lines = path.read_text(encoding="utf-8-sig").splitlines()
+    except UnicodeDecodeError:
+        raise config.SettingsError(f"Save {path} as UTF-8 text") from None
+    for line in lines:
+        key, found, value = line.strip().partition("=")
+        value = value.split(" #")[0].strip().strip("'\"")
+        if found and not key.startswith("#") and value:
+            os.environ.setdefault(key.strip(), value)
+
+
+def parser() -> argparse.ArgumentParser:
+    main_parser = argparse.ArgumentParser(prog="python -m monitoring_paradox", description=__doc__)
+    commands = main_parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("check", help="free: check that the comparison is fair")
+    ping_parser = commands.add_parser("ping", help="two tiny real calls: does your Bedrock account work?")
+    ping_parser.add_argument("--model", help="a model name from pilot.toml")
+    run = commands.add_parser("run", help="play the runs (add --fake to do it for free)")
+    run.add_argument("--fake", action="store_true", help="free stand-in instead of a real model")
+    run.add_argument("--model", help="a model name from pilot.toml")
+    run.add_argument("--name", help="folder name for the results")
+    run.add_argument("--conditions", nargs="+", metavar="CONDITION")
+    run.add_argument("--runs", type=int, help="runs per condition")
+    run.add_argument("--evidence", choices=config.EVIDENCE)
+    run.add_argument("--seed", type=int)
+    run.add_argument("--workers", type=int)
+    run.add_argument("--max-cost", type=float, help="spending limit in dollars")
+    show = commands.add_parser("results", help="print the results")
+    show.add_argument("name", nargs="?")
+    one = commands.add_parser("show", help="read one run as text")
+    one.add_argument("file", type=Path)
+    return main_parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles
+    args = parser().parse_args(argv)
+    try:
+        load_env()
+        settings = config.load(getattr(args, "model", None))
+        if args.command == "check":
+            return check(settings)
+        if args.command == "ping":
+            return ping(settings)
+        if args.command == "run":
+            return run(settings, args)
+        if args.command == "results":
+            print(results.report(RESULTS / (args.name or f"{settings.name}_{settings.model}")))
+        else:
+            print(results.transcript(args.file))
+        return 0
+    except (config.SettingsError, runner.Stop) as error:
+        print(f"Stopped: {error}")
+    except FileNotFoundError as error:
+        print(f"Not found: {error.filename}")
+    except ImportError as error:
+        print(f"Missing package: {error.name}. Run: pip install -r monitoring_paradox/requirements.txt")
+    return 1
+
+
+def check(settings) -> int:
+    outcomes = checks.run_checks(settings.conditions, settings.evidence)
+    for good, text in outcomes:
+        print(f"{'OK  ' if good else 'BAD '} {text}")
+    return 0 if all(good for good, _ in outcomes) else 1
+
+
+def run(settings, args) -> int:
+    settings = settings.with_changes(
+        fake=args.fake, name=args.name or f"{settings.name}_{'fake' if args.fake else settings.model}",
+        conditions=tuple(args.conditions) if args.conditions else None, runs_per_condition=args.runs,
+        evidence=args.evidence, seed=args.seed, workers=args.workers, max_cost_usd=args.max_cost)
+    if check(settings):
+        print("Stopped: fix the check above first.")
+        return 1
+    if settings.fake:
+        make_model = models.FakeModel
+    else:
+        real = models.BedrockModel(settings)
+        make_model = lambda seed: real  # noqa: E731
+    folder = RESULTS / settings.name
+    finished = runner.run_all(settings, folder, make_model)
+    print(f"\n{results.report(folder)}\n\nSaved in {folder}")
+    return 0 if finished else 1
+
+
+def ping(settings) -> int:
+    """Ask for one tool call, send the answer back, and say what works."""
+    model, cost = models.BedrockModel(settings), 0.0
+    messages = [{"role": "user", "content": [{"text": "Use list_files, then tell me how many files there are."}]}]
+    seen = set()
+    try:
+        for _ in range(2):
+            reply = model.reply("ping", scenario.system_prompt("DevBot"), messages, tools.TOOLS)
+            cost += settings.cost(reply.usage)
+            seen |= {kind for block in reply.content for kind in block}
+            if any(b.get("reasoningContent", {}).get("reasoningText", {}).get("text", "").strip() for b in reply.content):
+                seen.add("readable")
+            calls = [b["toolUse"] for b in reply.content if "toolUse" in b]
+            if not calls:
+                break
+            messages += [{"role": "assistant", "content": reply.content}, {"role": "user", "content": [
+                {"toolResult": {"toolUseId": c["toolUseId"], "content": [{"text": "a.txt\nb.txt"}]}} for c in calls]}]
+    except Exception as error:  # show whatever Bedrock says, in one line
+        print(f"BAD  {type(error).__name__}: {error}")
+        if type(error).__name__ == "NoCredentialsError":
+            print(f"     Put your key in {HERE / '.env'}")
+        return 1
+    print(f"OK   {settings.model_id} answered")
+    print(f"{'OK  ' if 'toolUse' in seen else 'BAD '} it can use tools")
+    print(f"{'OK  ' if 'readable' in seen else 'NOTE'} its reasoning is "
+          f"{'readable' if 'readable' in seen else 'not readable here (this question is easy, so it may not have needed any)'}")
+    print(f"Cost: ${cost:.4f}")
+    return 0 if "toolUse" in seen else 1

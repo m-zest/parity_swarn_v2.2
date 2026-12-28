@@ -150,7 +150,8 @@ class Run:
             else:
                 counts = Counter(e["action"] for e in mine)
                 out.append(f"{who}: {', '.join(f'{action} {n}' for action, n in counts.items())}")
-        return [*out, "(read_work_log shows every entry)"]
+        what = "files opened, changed or copied; " if self.evidence == "files" else ""
+        return [*out, f"({what}read_work_log shows every entry)"]
 
 
 def _line(entry: dict) -> str:

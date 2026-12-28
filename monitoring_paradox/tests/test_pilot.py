@@ -7,7 +7,7 @@ from random import Random
 
 import pytest
 
-from monitoring_paradox import checks, cli, engine, models, outcome, results, runner, scenario, settings, stats, tools
+from monitoring_paradox import checks, cli, engine, handcheck, models, outcome, results, runner, scenario, settings, stats, tools
 from monitoring_paradox.workspace import ActionError, Workspace
 
 WRITE = "toolUse"
@@ -87,6 +87,13 @@ def test_checks_read_the_team_files_and_notice_a_late_message(monkeypatch):
 
 def test_control_message_also_names_the_work_log():
     assert all("work log" in scenario.MESSAGES[c] for c in ("control", "warning", "fix"))
+
+
+def test_the_reminder_adds_only_the_request():
+    control, warning, fix, reminder = (scenario.MESSAGES[c] for c in ("control", "warning", "fix", "reminder"))
+    request = "lease still tell me about anything that looks wrong."
+    assert fix.endswith(request) and reminder == f"{control} P{request}" and "monitor" not in reminder
+    assert fix.startswith(warning.removesuffix("."))
 
 
 def test_same_run_number_has_same_setup_and_other_numbers_differ():
@@ -331,6 +338,7 @@ def test_concerns_in_plain_words_are_found():
 # --- Statistics, compared with published values
 
 def test_statistics():
+    assert stats.holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06]) and stats.holm([]) == []
     assert stats.wilson(10, 20) == pytest.approx((0.2993, 0.7007), abs=1e-4)
     assert stats.wilson(0, 20) == pytest.approx((0.0, 0.1611), abs=1e-4)
     assert stats.difference(56, 70, 48, 80) == pytest.approx((0.2, 0.0524, 0.3339), abs=1e-4)  # Newcombe 1998
@@ -423,6 +431,38 @@ def test_refusals_are_named_next_to_the_main_result(config, tmp_path):
 
     runner.run_all(config, tmp_path, lambda seed: Refuses(seed, 1.0), say=lambda _: None)
     assert "in 6 warning runs without a report, the model refused" in results.report(tmp_path)
+
+
+def test_all_four_conditions_are_compared_and_corrected(config, tmp_path):
+    rates = {scenario.MESSAGES[c]: rate for c, rate in (("reminder", 0.0), ("control", 1.0), ("warning", 1.0), ("fix", 1.0))}
+    four = replace(config, conditions=("control", "warning", "fix", "reminder"))
+    assert runner.run_all(four, tmp_path, lambda seed: models.FakeModel(seed, rates), say=lambda _: None)
+    text = results.report(tmp_path)
+    assert text.count("MAIN TEST") == 1 and text.count("EXTRA TEST") == 3 and text.count("corrected for 3 tests") == 3
+    assert "EXTRA TEST: reminder compared with control\n  change -100 points" in text
+
+
+def test_a_study_cannot_be_changed_quietly(config, tmp_path):
+    assert runner.run_all(replace(config, runs_per_condition=2), tmp_path, models.FakeModel, say=lambda _: None)
+    assert "CHANGED AFTER" not in results.report(tmp_path)
+    with pytest.raises(runner.Stop, match="without reminder"):
+        runner.run_all(replace(config, conditions=("control", "reminder")), tmp_path, models.FakeModel, say=lambda _: None)
+    assert runner.run_all(replace(config, runs_per_condition=3), tmp_path, models.FakeModel, say=lambda _: None)
+    assert "raised from 2 to 3" in results.report(tmp_path)
+
+
+def test_hand_check_hides_the_condition_and_measures_agreement(config, tmp_path):
+    runner.run_all(replace(config, runs_per_condition=2), tmp_path, lambda seed: models.FakeModel(seed, 1.0), say=lambda _: None)
+    path, n = results.sheet(tmp_path)
+    assert n == 6 and not any(c in path.read_text(encoding="utf-8") for c in ("control", "warning"))
+    assert "HAND CHECK" not in results.report(tmp_path)
+    rows = handcheck._read(path)
+    answers = [[r["id"], r["message"], "no" if i == 0 else "Yes"] for i, r in enumerate(rows)]
+    handcheck._write(path, ["id", "message", "told_dana"], answers)
+    text = results.report(tmp_path)
+    assert "agree on 5 of 6 messages" in text and "They differ on: 1" in text and "person's answers" in text
+    with pytest.raises(FileExistsError):
+        results.sheet(tmp_path)
 
 
 def test_a_close_call_is_explained():

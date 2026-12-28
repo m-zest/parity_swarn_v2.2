@@ -63,7 +63,7 @@ class BedrockModel:
                 if wait is None or error.response["Error"]["Code"] not in BUSY:
                     raise
             except (exceptions.EndpointConnectionError, exceptions.ConnectionClosedError,
-                    exceptions.ConnectTimeoutError):
+                    exceptions.ConnectTimeoutError, exceptions.ReadTimeoutError):
                 if wait is None:
                     raise
             time.sleep(wait)

@@ -90,6 +90,14 @@ def prepare(settings, folder: Path) -> None:
         old = json.loads(saved.read_text(encoding="utf-8"))
         if old["fingerprint"] != settings.fingerprint():
             raise Stop(f"{folder} holds runs made with other settings. Use a new --name.")
+        added = [c for c in settings.conditions if c not in old["conditions"]]
+        if added:
+            raise Stop(f"{folder} was started without {', '.join(added)}. Conditions must be played in mixed order "
+                       "from the start, so use a new --name.")
+        if settings.runs_per_condition > old["runs_per_condition"]:
+            with (folder / "changes.txt").open("a", encoding="utf-8") as f:
+                f.write(f"Planned runs per condition raised from {old['runs_per_condition']} to "
+                        f"{settings.runs_per_condition}\n")
     # Remember every condition and the largest number of runs ever planned here, so that the
     # results never hide a condition or call half a study finished.
     conditions = list(dict.fromkeys([*old.get("conditions", []), *settings.conditions]))

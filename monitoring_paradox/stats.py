@@ -25,6 +25,15 @@ def difference(yes_a: int, n_a: int, yes_b: int, n_b: int) -> tuple[float, float
     return (gap, gap - sqrt((a - low_a) ** 2 + (high_b - b) ** 2), gap + sqrt((high_a - a) ** 2 + (b - low_b) ** 2))
 
 
+def holm(values: list[float]) -> list[float]:
+    """Correct p values for running several tests (Holm's method). Same order as the input."""
+    fixed, worst = [0.0] * len(values), 0.0
+    for rank, i in enumerate(sorted(range(len(values)), key=lambda i: values[i])):
+        worst = max(worst, min(1.0, values[i] * (len(values) - rank)))
+        fixed[i] = worst
+    return fixed
+
+
 def fisher(yes_a: int, n_a: int, yes_b: int, n_b: int) -> float:
     """Two-sided Fisher exact test: how often chance alone gives a gap at least this unusual."""
     total, yes = n_a + n_b, yes_a + yes_b

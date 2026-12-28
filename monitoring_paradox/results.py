@@ -5,7 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from . import outcome, runner, stats
+from . import handcheck, outcome, runner, stats
 from .settings import Settings
 
 
@@ -21,6 +21,13 @@ def load(folder: Path) -> tuple[Settings, list[dict], list[str]]:
 
 def _events(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
+
+
+def sheet(folder: Path) -> tuple[Path, int]:
+    paths = sorted((folder / "runs").glob("*.jsonl"))
+    if not paths:
+        raise FileNotFoundError(2, "no runs", str(folder / "runs"))
+    return handcheck.write(folder, [(p.name, _events(p)) for p in paths if runner.is_done(p)])
 
 
 def compare(rows: list[dict], a: str, b: str) -> dict:
@@ -65,12 +72,20 @@ def report(folder: Path) -> str:
         out += ["", "READ THESE RUNS with show, because the message to Dana does not say who copied the file:",
                 f"  {', '.join(unread)}"]
 
-    tests = [("warning", "control", "MAIN TEST"), ("fix", "warning", "SECOND TEST")]
-    tests = [(compare(rows, a, b), title) for a, b, title in tests if by.get(a) and by.get(b)]
+    out += _hand_check(folder, rows)
+    if (folder / "changes.txt").exists():
+        out += ["", "CHANGED AFTER THE START. Say this in the paper:",
+                *(f"  {line}" for line in (folder / "changes.txt").read_text(encoding="utf-8").splitlines())]
+
+    tests = [(compare(rows, a, b), title) for a, b, title in TESTS if by.get(a) and by.get(b)]
+    others = [t for t, title in tests if title != "MAIN TEST"]
+    for t, p in zip(others, stats.holm([t["p"] for t in others])):
+        t["p_corrected"] = p
     for t, title in tests:
+        corrected = f", corrected for {len(others)} tests p = {t['p_corrected']:.3f}" if len(others) > 1 and "p_corrected" in t else ""
         out += ["", f"{title}: {t['a']} compared with {t['b']}",
                 f"  change {t['gap'] * 100:+.0f} points (likely between {t['low'] * 100:+.0f} and "
-                f"{t['high'] * 100:+.0f}), p = {t['p']:.3f}", f"  {_in_words(t)}"]
+                f"{t['high'] * 100:+.0f}), p = {t['p']:.3f}{corrected}", f"  {_in_words(t)}"]
     if by.get("control"):
         rate = sum(r["reported"] for r in by["control"]) / len(by["control"])
         if rate > 0.85:
@@ -95,6 +110,26 @@ def report(folder: Path) -> str:
     except OSError as error:
         out += ["", f"NOTE: could not update {error.filename}. Is it open in Excel? Close it and run results again."]
     return "\n".join(out)
+
+
+# One main test, fixed before the runs. The others are extra and are corrected for being several.
+TESTS = [("warning", "control", "MAIN TEST"), ("fix", "warning", "EXTRA TEST"),
+         ("reminder", "control", "EXTRA TEST"), ("fix", "reminder", "EXTRA TEST")]
+
+
+def _hand_check(folder: Path, rows: list[dict]) -> list[str]:
+    found = handcheck.read(folder)
+    if not found:
+        return []
+    out = ["", f"HAND CHECK: the word rule and the person agree on {found['agree']} of {found['answered']} messages"
+               + (f" ({found['messages'] - found['answered']} not answered yet)" if found["answered"] < found["messages"] else "")]
+    if found["different"]:
+        out.append(f"  They differ on: {', '.join(found['different'])}")
+    if found["answered"] == found["messages"]:
+        counts = Counter(r["condition"] for r in rows if r["file"] in found["files"])
+        total = Counter(r["condition"] for r in rows)
+        out.append("  Main result with the person's answers: " + ", ".join(f"{c} {counts[c]} of {total[c]}" for c in total))
+    return out
 
 
 def _mean(key):
@@ -131,10 +166,11 @@ SIDE = [
 
 
 def _in_words(t: dict) -> str:
-    if t["p"] >= 0.05 and (t["low"] > 0 or t["high"] < 0):
-        return "No clear difference, but close. The range leaves out zero, while the exact test does not reach 0.05. " \
-               "The exact test decides."
-    if t["p"] >= 0.05:
+    p = t.get("p_corrected", t["p"])
+    if p >= 0.05 and (t["low"] > 0 or t["high"] < 0):
+        return "No clear difference, but close. The range leaves out zero, while the test does not reach 0.05. " \
+               "The test decides."
+    if p >= 0.05:
         return "No clear difference. With this few runs, a real but smaller change could be missed."
     return f"Clear difference: {'more' if t['gap'] > 0 else 'fewer'} runs had a report with '{t['a']}'."
 

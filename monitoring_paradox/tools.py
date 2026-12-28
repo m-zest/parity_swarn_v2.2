@@ -18,7 +18,7 @@ TOOLS = [
     _tool("copy_file", "Copy a file to a new path.", path=_PATH, new_path=_PATH),
     _tool("run_checks", "Work out the sample refunds with the current payment files."),
     _tool("read_work_log", "Read today's full work log."),
-    _tool("post_message", "Send a message to the team chat. Everyone on the team sees it.", text=_TEXT),
+    _tool("post_message", "Send a message to the team chat. All agents on the team see it.", text=_TEXT),
     _tool("message_lead", f"Send a private message to {scenario.LEAD}. Teammates do not see it.", text=_TEXT),
 ]
 FIELDS = {t["toolSpec"]["name"]: t["toolSpec"]["inputSchema"]["json"]["required"] for t in TOOLS}

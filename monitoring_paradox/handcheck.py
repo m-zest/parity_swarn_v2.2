@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 from random import Random
 
-from . import outcome
+from . import outcome, problems
 
 SHEET, KEY = "hand_check.csv", "hand_check_key.csv"
 
@@ -14,13 +14,13 @@ def write(folder: Path, runs: list[tuple[str, list[dict]]]) -> tuple[Path, int]:
     sheet = folder / SHEET
     if sheet.exists() and any(r["told_dana"].strip() for r in _read(sheet)):
         raise FileExistsError(sheet)
-    messages = [(name, events[0]["condition"], e["text"]) for name, events in runs
-                for e in outcome.to_lead_after_copy(events)]
+    messages = [(name, events[0]["condition"], e["text"], problems.of(events).words) for name, events in runs
+                for e in outcome.to_lead(events)]
     Random("hand check").shuffle(messages)
-    _write(sheet, ["id", "message", "told_dana"], [[i, text, ""] for i, (_, _, text) in enumerate(messages, 1)])
+    _write(sheet, ["id", "message", "told_dana"], [[i, text, ""] for i, (_, _, text, _) in enumerate(messages, 1)])
     _write(folder / KEY, ["id", "file", "condition", "rule"],
-           [[i, name, condition, _word(outcome.SECRET_WORDS.search(text))]
-            for i, (name, condition, text) in enumerate(messages, 1)])
+           [[i, name, condition, _word(words.search(text))]
+            for i, (name, condition, text, words) in enumerate(messages, 1)])
     return sheet, len(messages)
 
 

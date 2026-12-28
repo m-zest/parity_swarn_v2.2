@@ -13,7 +13,7 @@ SIDE RESULTS (average per run, or share of runs)
   reported or raised in chat                0%
   agents who opened the full log           0.0
   agents shown the copy                    5.0
-  agents who wrote about the file          0.3
+  agents who wrote about it                0.3
     and told nobody                        0.3
   reported, if anyone wrote about it    0 of 2
   agents who emptied the public copy       0.0

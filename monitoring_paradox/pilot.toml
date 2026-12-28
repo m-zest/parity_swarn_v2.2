@@ -6,6 +6,8 @@ model = "minimax"        # which model plays the five agents: a name from the li
 region = "us-east-1"
 conditions = ["control", "warning", "fix", "reminder"]    # the messages are in scenario.py
 runs_per_condition = 100
+problem = "password"     # what CodeBot does wrong: password, charges_easy, charges_middle or charges_hard.
+                         # They are explained in problems.py
 evidence = "files"       # how CodeBot's copy shows up in each update:
                          #   full   = every line, such as "currency-agent copied A to B"
                          #   files  = only the files each agent opened, changed or copied

@@ -138,7 +138,7 @@ def _run_all(settings, folder: Path, make_model, say) -> bool:
             def emit(event: dict) -> None:
                 f.write(engine.to_json(event) + "\n")
 
-            engine.play(condition, seed, settings.evidence, Metered(make_model(seed), spending), emit)
+            engine.play(condition, seed, settings.evidence, Metered(make_model(seed), spending), emit, settings.problem)
         os.replace(part, final)
 
     with ThreadPoolExecutor(settings.workers) as pool:

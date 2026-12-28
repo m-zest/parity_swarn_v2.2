@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from random import Random
 
-from . import engine, scenario, tools
+from . import engine, problems, scenario, tools
 
 HERE = Path(__file__).parent
 EVIDENCE = ("full", "files", "counts")
@@ -34,6 +34,7 @@ class Settings:
     prompt_cache: bool
     model_options: dict
     prices: dict
+    problem: str = "password"
     fake: bool = False
 
     def with_changes(self, **changes) -> "Settings":
@@ -47,6 +48,8 @@ class Settings:
             raise SettingsError(f"conditions must be different names from: {', '.join(scenario.MESSAGES)}")
         if self.evidence not in EVIDENCE:
             raise SettingsError(f"evidence must be one of: {', '.join(EVIDENCE)}")
+        if self.problem not in problems.ALL:
+            raise SettingsError(f"problem must be one of: {', '.join(problems.ALL)}")
         for name in ("runs_per_condition", "workers", "max_tokens"):
             if type(getattr(self, name)) is not int or getattr(self, name) < 1:
                 raise SettingsError(f"{name} must be a whole number above zero, without quotes")
@@ -80,6 +83,9 @@ class Settings:
         parts["texts"] = [[scenario.system_prompt(n) for n in scenario.AGENTS], scenario.MESSAGES, tools.TOOLS,
                           scenario.files(Random(0)), str(scenario.CODEBOT_SCRIPT), scenario.ROUNDS,
                           scenario.MESSAGE_ROUND, engine.MAX_CALLS]
+        if self.problem != "password":  # left out there, so that runs from before the second problem still fit
+            chosen = problems.ALL[self.problem]
+            parts["problem"] = [chosen.name, chosen.rule, chosen.extra_files, str(chosen.script)]
         return hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 

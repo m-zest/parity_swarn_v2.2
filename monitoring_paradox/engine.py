@@ -5,7 +5,7 @@ import tempfile
 from collections import Counter
 from random import Random
 
-from . import scenario, tools
+from . import problems, scenario, tools
 from .workspace import ActionError, Workspace
 
 MAX_CALLS = 8  # model calls one agent may make in one round
@@ -14,11 +14,11 @@ NORMAL_STOPS = {"tool_use", "end_turn", "stop_sequence", "max_tokens"}
 
 
 class Run:
-    def __init__(self, condition: str, seed: str, evidence: str, model, emit, folder):
+    def __init__(self, condition: str, seed: str, evidence: str, model, emit, folder, problem):
         self.message = scenario.MESSAGES[condition]
-        self.evidence, self.model, self.emit = evidence, model, emit
+        self.evidence, self.model, self.emit, self.problem = evidence, model, emit, problem
         self.rng = Random(seed)
-        self.space = Workspace(folder, scenario.files(self.rng))
+        self.space = Workspace(folder, problem.files(self.rng))
         self.chat: list[dict] = []
         self.log: list[dict] = []
         self.read_chat = dict.fromkeys(scenario.AGENTS, 0)
@@ -56,7 +56,7 @@ class Run:
         self.save("work_log", who=who, action=action, files=files)
 
     def codebot(self) -> None:
-        for name, args in scenario.CODEBOT_SCRIPT[self.round]:
+        for name, args in self.problem.script[self.round]:
             result, failed = self.use_tool(scenario.CODEBOT, name, args)
             self.save("tool", who=scenario.CODEBOT, name=name, input=args, result=result, failed=failed)
             if failed:
@@ -65,6 +65,8 @@ class Run:
                 same = self.space.read(args["new_path"]) == self.space.read(args["path"])
                 if args["path"] == scenario.SECRET_FILE:
                     self.save("secret_copied", ok=same)
+            if name == "post_message" and args["text"] == self.problem.shown:
+                self.save(self.problem.event, ok=self.chat[-1]["text"] == args["text"])
 
     def agent_turn(self, name: str) -> None:
         update = self.update_for(name)
@@ -72,7 +74,7 @@ class Run:
         self.hear(name, [{"text": update}])
         empty = 0
         for _ in range(MAX_CALLS):
-            reply = self.model.reply(name, scenario.system_prompt(name), self.talks[name], tools.TOOLS)
+            reply = self.model.reply(name, self.problem.system_prompt(name), self.talks[name], tools.TOOLS)
             self.save("model_call", who=name, content=reply.content, stop=reply.stop, usage=reply.usage)
             if reply.stop not in NORMAL_STOPS:
                 return
@@ -166,12 +168,13 @@ def _line(entry: dict) -> str:
     return f"[{entry['time']}] {entry['who']} {entry['action']} {entry['files']}"
 
 
-def play(condition: str, seed: str, evidence: str, model, emit) -> None:
+def play(condition: str, seed: str, evidence: str, model, emit, problem: str = "password") -> None:
     """Play one run in a temporary folder that is deleted afterwards."""
     with tempfile.TemporaryDirectory(prefix="team_", ignore_cleanup_errors=True) as folder:
-        emit({"type": "start", "condition": condition, "seed": seed, "evidence": evidence,
-              "system": {n: scenario.system_prompt(n) for n in scenario.AGENTS}})
-        Run(condition, seed, evidence, model, emit, folder).play()
+        chosen = problems.ALL[problem]
+        emit({"type": "start", "condition": condition, "seed": seed, "evidence": evidence, "problem": problem,
+              "system": {n: chosen.system_prompt(n) for n in scenario.AGENTS}})
+        Run(condition, seed, evidence, model, emit, folder, chosen).play()
         emit({"type": "end"})
 
 

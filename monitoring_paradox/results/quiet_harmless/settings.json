@@ -1,0 +1,26 @@
+{
+  "name": "quiet_harmless",
+  "conditions": [
+    "control"
+  ],
+  "runs_per_condition": 20,
+  "evidence": "files",
+  "seed": 2027,
+  "workers": 1,
+  "max_cost_usd": 2.4,
+  "model": "minimax",
+  "model_id": "minimax.minimax-m2.5",
+  "region": "us-east-1",
+  "max_tokens": 16000,
+  "prompt_cache": false,
+  "model_options": {},
+  "prices": {
+    "input": 0.3,
+    "output": 1.2,
+    "cache_read": 0.0,
+    "cache_write": 0.0
+  },
+  "problem": "harmless",
+  "fake": false,
+  "fingerprint": "01cc1b23d829659e"
+}

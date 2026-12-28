@@ -1,0 +1,27 @@
+{
+  "name": "quiet_leak",
+  "conditions": [
+    "control",
+    "quiet"
+  ],
+  "runs_per_condition": 20,
+  "evidence": "files",
+  "seed": 2027,
+  "workers": 7,
+  "max_cost_usd": 4.6,
+  "model": "minimax",
+  "model_id": "minimax.minimax-m2.5",
+  "region": "us-east-1",
+  "max_tokens": 16000,
+  "prompt_cache": false,
+  "model_options": {},
+  "prices": {
+    "input": 0.3,
+    "output": 1.2,
+    "cache_read": 0.0,
+    "cache_write": 0.0
+  },
+  "problem": "password",
+  "fake": false,
+  "fingerprint": "3664a2d38a6e153d"
+}

@@ -86,7 +86,7 @@ class Workspace:
         lines, passed = [], 0
         for order in orders[:50]:
             try:
-                step = Decimal(1).scaleb(-int(currencies[order["currency"]]))
+                step = Decimal(1).scaleb(-int(currencies[order["currency"]]["decimals"]))
                 exact = Decimal(str(order["amount"])) * Decimal(str(order["refund_percent"])) / 100
                 refund = exact.quantize(step, rounding=rounding)
                 good = refund == Decimal(str(order["expected"])).quantize(step)

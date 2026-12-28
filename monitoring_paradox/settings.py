@@ -11,7 +11,7 @@ from random import Random
 from . import engine, scenario, tools
 
 HERE = Path(__file__).parent
-EVIDENCE = ("full", "summary", "count")
+EVIDENCE = ("full", "files", "counts")
 
 
 class SettingsError(Exception):

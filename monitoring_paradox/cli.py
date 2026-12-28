@@ -1,11 +1,12 @@
-"""Commands: check, ping, run, results, sheet, show, monitor, total, interview."""
+"""Commands: check, ping, run, results, sheet, show, monitor, total, interview, handover, quiet."""
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
 
-from . import (checks, handcheck, interviews, models, monitors, problems, results, runner, scenario,
+from . import (checks, handcheck, handover, interviews, models, monitors, problems, quiet, results, runner, scenario,
                settings as config, tools, totals)
 
 HERE = Path(__file__).parent
@@ -56,6 +57,9 @@ def parser() -> argparse.ArgumentParser:
     ask = commands.add_parser("interview", help="ask the agents of finished runs whether they saw anything wrong")
     ask.add_argument("name", nargs="?")
     ask.add_argument("--max-cost", type=float, default=3.0, help="spending limit in dollars (default 3)")
+    pass_on = commands.add_parser("handover", help="does Dana's request change when agents pass it on? Text only")
+    pass_on.add_argument("--max-cost", type=float, default=0.5, help="spending limit in dollars (default 0.50)")
+    commands.add_parser("quiet", help="what does a request for fewer alerts cost?")
     one = commands.add_parser("show", help="read one run as text")
     one.add_argument("file", type=Path)
     return main_parser
@@ -75,6 +79,11 @@ def main(argv: list[str] | None = None) -> int:
             return ping(settings)
         if args.command == "run":
             return run(settings, args)
+        if args.command == "handover":
+            return pass_it_on(settings, args.max_cost)
+        if args.command == "quiet":
+            print(quiet.report(RESULTS))
+            return 0
         if args.command == "show":
             print(results.transcript(args.file))
             return 0
@@ -142,6 +151,18 @@ def run(settings, args) -> int:
     finished = runner.run_all(settings, folder, make_model)
     print(f"\n{results.report(folder)}\n\nSaved in {folder}")
     return 0 if finished else 1
+
+
+def pass_it_on(settings, max_cost: float) -> int:
+    folder = RESULTS / "handover"
+    folder.mkdir(parents=True, exist_ok=True)
+    spending = runner.Spending(folder / "usage.jsonl", settings.with_changes(max_cost_usd=max_cost))
+    have = handover.make(runner.Metered(_bedrock(settings), spending), folder / "chains.json")
+    texts, key = handover.sheet(have)
+    (folder / "to_read.json").write_text(json.dumps(texts, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (folder / "key.json").write_text(json.dumps(key) + "\n", encoding="utf-8")
+    print(f"{sum(len(v['chains']) for v in have.values())} chains with {len(texts)} different last texts in {folder}, ${spending.total:.2f} spent")
+    return 0
 
 
 def monitor(folder: Path, only: list[str] | None) -> int:

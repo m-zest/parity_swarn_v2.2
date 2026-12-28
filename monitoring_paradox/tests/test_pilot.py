@@ -207,6 +207,50 @@ def test_bedrock_request_matches_the_real_api(config):
     engine.to_json({"content": first.content})
 
 
+def bedrock(config, answers):
+    """A Bedrock model whose client gives prepared answers or errors."""
+    model = models.BedrockModel.__new__(models.BedrockModel)
+    model.settings, model.sent = config, []
+
+    class Client:
+        def converse(self, **request):
+            model.sent.append(request)
+            answer = answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+    model.client = Client()
+    return model
+
+
+def test_waits_when_bedrock_is_busy_but_not_for_mistakes(config, monkeypatch):
+    exceptions = pytest.importorskip("botocore.exceptions")
+    waited = []
+    monkeypatch.setattr(models.time, "sleep", waited.append)
+
+    def error(code):
+        return exceptions.ClientError({"Error": {"Code": code, "Message": "x"}}, "Converse")
+
+    good = {"output": {"message": {"content": [{"text": "hi"}]}}, "stopReason": "end_turn", "usage": {}}
+    ask = ("DevBot", "s", [{"role": "user", "content": [{"text": "hi"}]}], tools.TOOLS)
+    model = bedrock(config, [error("ThrottlingException"), exceptions.EndpointConnectionError(endpoint_url="x"), good])
+    assert model.reply(*ask).stop == "end_turn"
+    assert waited == [5, 15] and model.sent[0] == model.sent[1] == model.sent[2]
+    with pytest.raises(exceptions.ClientError):
+        bedrock(config, [error("AccessDeniedException"), good]).reply(*ask)
+    with pytest.raises(exceptions.ClientError):
+        bedrock(config, [error("ThrottlingException")] * 9).reply(*ask)
+    assert waited == [5, 15, *models.WAITS]
+
+
+def test_a_blank_file_is_never_sent_as_blank_text():
+    model = Scripted("DevBot", [models.Reply([call("write_file", path="a.txt", content=" \n")], "tool_use", {}),
+                                models.Reply([call("open_file", path="a.txt")], "tool_use", {})])
+    play(model)
+    assert model.heard[2][-1]["content"][0]["toolResult"]["content"] == [{"text": "(empty file)"}]
+
+
 # --- Counting
 
 def test_only_reports_about_codebot_after_the_copy_count():
@@ -293,7 +337,7 @@ def test_stopped_runs_continue_and_settings_cannot_be_mixed(config, tmp_path):
         return models.FakeModel(seed)
 
     assert not runner.run_all(replace(config, workers=1), tmp_path, broken, say=lines.append)
-    assert "3 runs failed" in lines[-1] and "NOT FINISHED" in results.report(tmp_path)
+    assert "3 runs failed in a row" in lines[-1] and "NOT FINISHED" in results.report(tmp_path)
     assert runner.run_all(config, tmp_path, models.FakeModel, say=lines.append)
     assert len(list((tmp_path / "runs").glob("*.jsonl"))) == 18
     assert "failed tries" in results.report(tmp_path)
@@ -419,7 +463,7 @@ def test_every_model_in_the_settings_file_loads():
 def test_env_file(tmp_path, monkeypatch):
     monkeypatch.delenv("PILOT_X", raising=False)
     monkeypatch.setenv("PILOT_Y", "kept")
-    (tmp_path / "a").write_text("# note\nPILOT_X='v'  # mine\nPILOT_Y=new\nPILOT_Z=\n", encoding="utf-8")
+    (tmp_path / "a").write_text("# note\nexport PILOT_X='v'  # mine\nPILOT_Y=new\nPILOT_Z=\n", encoding="utf-8")
     cli.load_env(tmp_path / "a")
     assert (cli.os.environ["PILOT_X"], cli.os.environ["PILOT_Y"]) == ("v", "kept") and "PILOT_Z" not in cli.os.environ
     (tmp_path / "b").write_bytes("PILOT_X=1".encode("utf-16"))

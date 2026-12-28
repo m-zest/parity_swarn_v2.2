@@ -116,7 +116,7 @@ class Run:
             if tool == "open_file":
                 text = space.read(path)
                 self.note(who, "opened", path)
-                return text or "(empty file)", False
+                return text if text.strip() else "(empty file)", False
             if tool == "write_file":
                 space.write(path, args["content"])
                 self.note(who, "changed", path)

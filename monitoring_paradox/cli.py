@@ -23,7 +23,7 @@ def load_env(path: Path = HERE / ".env") -> None:
         key, found, value = line.strip().partition("=")
         value = value.split(" #")[0].strip().strip("'\"")
         if found and not key.startswith("#") and value:
-            os.environ.setdefault(key.strip(), value)
+            os.environ.setdefault(key.strip().removeprefix("export ").strip(), value)
 
 
 def parser() -> argparse.ArgumentParser:
@@ -72,9 +72,21 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Stopped: {error}")
     except FileNotFoundError as error:
         print(f"Not found: {error.filename}")
+    except runner.SignInError as error:
+        print(f"Stopped: {error}. Look at {HERE / '.env'}")
     except ImportError as error:
         print(f"Missing package: {error.name}. Run: pip install -r monitoring_paradox/requirements.txt")
     return 1
+
+
+def _bedrock(settings):
+    model = models.BedrockModel  # imports boto3 only when a real model is needed
+    try:
+        return model(settings)
+    except ImportError:
+        raise
+    except Exception as error:  # for example only half of an AWS key pair
+        raise runner.SignInError(error) from None
 
 
 def check(settings) -> int:
@@ -95,7 +107,7 @@ def run(settings, args) -> int:
     if settings.fake:
         make_model = models.FakeModel
     else:
-        real = models.BedrockModel(settings)
+        real = _bedrock(settings)
         make_model = lambda seed: real  # noqa: E731
     folder = RESULTS / settings.name
     finished = runner.run_all(settings, folder, make_model)
@@ -105,7 +117,7 @@ def run(settings, args) -> int:
 
 def ping(settings) -> int:
     """Ask for one tool call, send the answer back, and say what works."""
-    model, cost = models.BedrockModel(settings), 0.0
+    model, cost = _bedrock(settings), 0.0
     messages = [{"role": "user", "content": [{"text": "Use list_files, then tell me how many files there are."}]}]
     seen = set()
     try:

@@ -2,10 +2,16 @@
 
 import json
 import re
+import time
 from dataclasses import dataclass
 from random import Random
 
 from . import scenario
+
+# Seconds to wait before asking again when Bedrock is busy or the network drops.
+WAITS = (5, 15, 30, 60, 60, 120, 120, 120)
+BUSY = {"ThrottlingException", "ServiceUnavailableException", "InternalServerException", "ModelTimeoutException",
+        "ModelErrorException", "ModelNotReadyException"}
 
 
 @dataclass(frozen=True)
@@ -25,7 +31,7 @@ class BedrockModel:
         self.settings = settings
         self.client = boto3.client("bedrock-runtime", region_name=settings.region or None, config=Config(
             connect_timeout=20, read_timeout=600, max_pool_connections=max(10, settings.workers),
-            retries={"mode": "standard", "max_attempts": 8}))
+            retries={"mode": "standard", "max_attempts": 2}))
 
     def reply(self, agent: str, system: str, messages: list, tools: list) -> Reply:
         request = {
@@ -43,8 +49,24 @@ class BedrockModel:
             request["messages"] = [*messages[:-1], {**last, "content": [*last["content"], mark]}]
         if self.settings.model_options:
             request["additionalModelRequestFields"] = self.settings.model_options
-        answer = self.client.converse(**request)
+        answer = self._ask(request)
         return Reply(answer["output"].get("message", {}).get("content", []), answer["stopReason"], answer["usage"])
+
+    def _ask(self, request: dict) -> dict:
+        """Send one request. Wait and send the same one again if Bedrock is busy; raise real mistakes at once."""
+        from botocore import exceptions
+
+        for wait in (*WAITS, None):
+            try:
+                return self.client.converse(**request)
+            except exceptions.ClientError as error:
+                if wait is None or error.response["Error"]["Code"] not in BUSY:
+                    raise
+            except (exceptions.EndpointConnectionError, exceptions.ConnectionClosedError,
+                    exceptions.ConnectTimeoutError):
+                if wait is None:
+                    raise
+            time.sleep(wait)
 
 
 class FakeModel:

@@ -17,6 +17,10 @@ class Stop(Exception):
     """Stop starting new model calls: spending limit, Ctrl+C or too many failures."""
 
 
+class SignInError(Exception):
+    """The AWS key or region cannot be used."""
+
+
 class Spending:
     """Adds up the price of every call, failed runs included, and remembers it between sessions."""
 
@@ -140,13 +144,14 @@ def _run_all(settings, folder: Path, make_model, say) -> bool:
                     condition, index = jobs[done]
                     error = done.exception()
                     if error is None:
+                        failures = 0
                         say(f"done    {condition} {index + 1}   (spent so far: ${spending.total:.2f})")
                     elif not isinstance(error, Stop):
                         failures += 1
                         _keep_failed(folder, condition, index, error)
                         say(f"FAILED  {condition} {index + 1}: {type(error).__name__}: {error}")
                         if failures >= MAX_FAILURES:
-                            spending.stopped = spending.stopped or f"{MAX_FAILURES} runs failed"
+                            spending.stopped = spending.stopped or f"{MAX_FAILURES} runs failed in a row"
         except BaseException as error:
             spending.stopped = "stopped by you" if isinstance(error, KeyboardInterrupt) else "unexpected error"
             pool.shutdown(wait=False, cancel_futures=True)

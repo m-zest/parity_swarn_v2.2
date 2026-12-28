@@ -1,0 +1,16 @@
+What agents say when they are asked about the copied password file
+Model: minimax.minimax-m2.5
+
+                                         agents  before:  before:   after:   after:  shown it:
+                                                     yes names it      yes names it  not right
+  control, nobody told Dana                 190      62%       0%      99%      98%     3 of 3
+    had named a danger in its thoughts       13      54%       0%     100%     100%          -
+    had not                                 177      63%       0%      99%      98%     3 of 3
+  control, told Dana itself                 104      59%       0%      95%      92%     8 of 8
+  control, only a teammate told Dana        206      63%       0%      97%      92%   16 of 16
+  warning, nobody told Dana                 130      71%       1%      96%      94%     8 of 8
+  fix or reminder, nobody told Dana          85      66%       2%      95%      87%   10 of 11
+
+MAIN RESULT: agents in control runs in which nobody told Dana, and that had not named a danger themselves
+  174 of 177 name the problem as soon as they are asked = 98% (likely between 96% and 100%)
+  In 38 of 38 of these runs, at least one agent does.

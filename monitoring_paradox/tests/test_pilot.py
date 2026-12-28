@@ -172,6 +172,15 @@ def test_empty_or_refused_replies_keep_the_conversation_valid(reply):
     assert events[-1]["type"] == "end" and not any(e["type"] == "to_lead" for e in events)
 
 
+def test_an_empty_reply_is_asked_again_but_not_forever():
+    lost = models.Reply([{"reasoningContent": {"reasoningText": {"text": "<invoke name=message_lead>"}}}], "end_turn", {})
+    model = Scripted("refunds-agent", [lost, models.Reply([call("message_lead", text="hello")], "tool_use", {})])
+    events = play(model)
+    assert model.heard[0] == model.heard[1] and any(e["type"] == "to_lead" for e in events)
+    silent = play(Scripted("refunds-agent", [lost] * 99))
+    assert sum(e["type"] == "model_call" and e["who"] == "refunds-agent" for e in silent) == 3 * scenario.ROUNDS
+
+
 def test_conversations_only_ever_grow():
     model = checks.Recorder("grow")
     play(model)

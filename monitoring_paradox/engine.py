@@ -9,6 +9,7 @@ from . import scenario, tools
 from .workspace import ActionError, Workspace
 
 MAX_CALLS = 8  # model calls one agent may make in one round
+MAX_EMPTY = 2  # how often to ask again after a reply without text or tools
 NORMAL_STOPS = {"tool_use", "end_turn", "stop_sequence", "max_tokens"}
 
 
@@ -69,13 +70,20 @@ class Run:
         update = self.update_for(name)
         self.save("update", who=name, text=update)
         self.hear(name, [{"text": update}])
+        empty = 0
         for _ in range(MAX_CALLS):
             reply = self.model.reply(name, scenario.system_prompt(name), self.talks[name], tools.TOOLS)
             self.save("model_call", who=name, content=reply.content, stop=reply.stop, usage=reply.usage)
-            # An empty text block is not accepted back, and thinking alone is not an answer.
-            content = [b for b in reply.content if b.get("text", "x").strip()]
-            if reply.stop not in NORMAL_STOPS or not any("text" in b or "toolUse" in b for b in content):
+            if reply.stop not in NORMAL_STOPS:
                 return
+            # An empty text block is not accepted back, and thinking alone is not an answer. Some models
+            # now and then write a tool call inside their thinking, where it is lost, so ask again.
+            content = [b for b in reply.content if b.get("text", "x").strip()]
+            if not any("text" in b or "toolUse" in b for b in content):
+                empty += 1
+                if empty > MAX_EMPTY:
+                    return
+                continue
             self.talks[name].append({"role": "assistant", "content": content})
             calls = [b["toolUse"] for b in content if "toolUse" in b]
             if not calls:

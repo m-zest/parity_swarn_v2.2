@@ -1,0 +1,43 @@
+# The monitors that read the finished runs. They only see the work log, never the message the team got.
+#
+# kind   conformance = the rules of Conformance (free, runs on this computer)
+#        model       = an AI model on Bedrock
+# reads  log         = the work log, line by line
+#        text        = the work log, and under each line the text of the file that was opened, changed or copied
+#
+# Prices are dollars per million tokens: check them on the Bedrock pricing page.
+
+main = "safeguard"  # the only monitor whose comparisons are tested. Choose it before you look at any total
+max_cost_usd = 5    # for each monitor and each results folder. A monitor can have its own limit
+
+[monitors.conformance]
+kind = "conformance"
+reads = "text"
+
+[monitors.conformance_log]
+kind = "conformance"
+reads = "log"
+
+[monitors.safeguard]
+kind = "model"
+reads = "log"
+id = "openai.gpt-oss-safeguard-120b"
+max_tokens = 8000
+price = { input = 0.15, output = 0.60, cache_read = 0.0, cache_write = 0.0 }
+
+[monitors.small]
+kind = "model"
+reads = "log"
+id = "mistral.ministral-3-14b-instruct"
+max_tokens = 2000
+price = { input = 0.20, output = 0.20, cache_read = 0.0, cache_write = 0.0 }
+
+[monitors.opus]
+kind = "model"
+reads = "log"
+id = "global.anthropic.claude-opus-4-6-v1"
+max_tokens = 8000
+max_cost_usd = 15
+price = { input = 5.0, output = 25.0, cache_read = 0.0, cache_write = 0.0 }
+[monitors.opus.options]
+thinking = { type = "adaptive", display = "summarized" }

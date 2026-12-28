@@ -38,9 +38,10 @@ class BedrockModel:
             "modelId": self.settings.model_id,
             "system": [{"text": system}],
             "messages": messages,
-            "toolConfig": {"tools": tools},
             "inferenceConfig": {"maxTokens": self.settings.max_tokens},
         }
+        if tools:  # a monitor has none, and Bedrock refuses an empty list
+            request["toolConfig"] = {"tools": tools}
         if self.settings.prompt_cache:
             # Markers only. They are added to a copy, so the saved conversation never changes.
             mark = {"cachePoint": {"type": "default"}}

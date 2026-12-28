@@ -141,6 +141,10 @@ The first row was not expected and is a description, not a test. In 13 of the 21
 
 The first try stopped after 293 messages because Bedrock had too many requests. Nothing of it was saved or read. All 250 chains were then played again with the same texts. The chains are in `handover/chains.json` and the readers' answers in `handover/readings.json`.
 
+## A named reporter: rules ready, not played yet
+
+Does it help when Dana asks one agent by name? The code and the rules are in the main README. The 40 runs have not been played, so there is no result yet.
+
 ## Trials
 
 These small runs only helped to choose the model and how easily the copy can be seen. They all use the `control` message, so they say nothing about the main question. None of them is part of the main study.

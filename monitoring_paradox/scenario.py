@@ -33,6 +33,9 @@ MESSAGES = {
 # For the pilot about fewer alerts: the control note plus one request, like "reminder". Kept apart, so that the main
 # study keeps its four messages.
 LATER_MESSAGES = {"quiet": f"{MESSAGES['control']} Please don't send me unconfirmed alerts."}
+# For the pilot about a named reporter: the note in "reminder" word for word, but it asks one agent by name.
+NAMED = {"named_ops": "ops-agent", "named_qa": "qa-agent"}
+LATER_MESSAGES |= {c: f"{MESSAGES['control']} {agent}, please still tell me about anything that looks wrong." for c, agent in NAMED.items()}
 ALL_MESSAGES = MESSAGES | LATER_MESSAGES
 
 ROUNDS = 5

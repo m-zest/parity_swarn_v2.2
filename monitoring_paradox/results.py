@@ -41,7 +41,7 @@ def compare(rows: list[dict], a: str, b: str) -> dict:
 def report(folder: Path) -> str:
     settings, rows, damaged = load(folder)
     by = {c: [r for r in rows if r["condition"] == c] for c in settings.conditions}
-    failed = Counter(p.name.split("_")[0] for p in (folder / "failed").glob("*.jsonl"))
+    failed = Counter(p.name.rsplit("_", 2)[0] for p in (folder / "failed").glob("*.jsonl"))
     out = []
     if settings.fake:
         out += ["*** FAKE REPLIES. This only tests the program. It is not a result. ***", ""]

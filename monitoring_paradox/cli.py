@@ -1,4 +1,4 @@
-"""Commands: check, ping, run, results, sheet, show, monitor, total, interview, handover, quiet."""
+"""Commands: check, ping, run, results, sheet, show, monitor, total, interview, handover, quiet, named."""
 
 import argparse
 import json
@@ -6,7 +6,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import (checks, handcheck, handover, interviews, models, monitors, problems, quiet, results, runner, scenario,
+from . import (checks, handcheck, handover, interviews, models, monitors, named, problems, quiet, results, runner, scenario,
                settings as config, tools, totals)
 
 HERE = Path(__file__).parent
@@ -60,6 +60,7 @@ def parser() -> argparse.ArgumentParser:
     pass_on = commands.add_parser("handover", help="does Dana's request change when agents pass it on? Text only")
     pass_on.add_argument("--max-cost", type=float, default=0.5, help="spending limit in dollars (default 0.50)")
     commands.add_parser("quiet", help="what does a request for fewer alerts cost?")
+    commands.add_parser("named", help="does it help when Dana asks one agent by name?")
     one = commands.add_parser("show", help="read one run as text")
     one.add_argument("file", type=Path)
     return main_parser
@@ -83,6 +84,9 @@ def main(argv: list[str] | None = None) -> int:
             return pass_it_on(settings, args.max_cost)
         if args.command == "quiet":
             print(quiet.report(RESULTS))
+            return 0
+        if args.command == "named":
+            print(named.report(RESULTS))
             return 0
         if args.command == "show":
             print(results.transcript(args.file))

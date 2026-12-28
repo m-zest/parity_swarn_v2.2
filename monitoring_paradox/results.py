@@ -104,7 +104,9 @@ def report(folder: Path) -> str:
         out.append(f"  {n} calls in {condition} ended early: {stop}")
     if not settings.fake:
         cost = sum(settings.cost(u) for r in rows for u in r["usage"]) / len(rows)
-        out += ["", f"COST: about ${cost:.2f} per run, so about ${cost * 60:.0f} for 60 runs (at the prices saved with these runs)"]
+        planned = len(settings.conditions) * settings.runs_per_condition
+        out += ["", f"COST: about ${cost:.2f} per run, so about ${cost * planned:.0f} for all {planned} planned runs "
+                    "(at the prices saved with these runs)"]
     try:
         _save(folder, rows, [{**t, "title": title} for t, title in tests], settings)
     except OSError as error:

@@ -86,6 +86,21 @@ def test_chains_that_exist_never_change(tmp_path, monkeypatch):
         handover.make(Echo(), path)
 
 
+def test_a_stop_keeps_the_finished_chains(tmp_path, monkeypatch):
+    class Stops(Echo):
+        def reply(self, *args):
+            if len(self.asked) == 7:
+                raise RuntimeError("too many requests")
+            return super().reply(*args)
+
+    monkeypatch.setattr(handover, "PLAN", {"quiet": ("FIRST", 5, False)})
+    path = tmp_path / "chains.json"
+    with pytest.raises(RuntimeError):
+        handover.make(Stops(), path, workers=1)
+    assert len(json.loads(path.read_text())["quiet"]["chains"]) == 2
+    assert len(handover.make(Echo(), path)["quiet"]["chains"]) == 5
+
+
 def test_the_requests_in_the_chains_are_the_ones_from_the_messages():
     for name, (first, _, _) in handover.PLAN.items():
         assert first.lower() in scenario.ALL_MESSAGES[name.split("_")[0].replace("clock", "control")].lower()

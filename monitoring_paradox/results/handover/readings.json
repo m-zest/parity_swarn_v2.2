@@ -1,0 +1,6752 @@
+{
+ "0": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "1": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "2": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "3": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "4": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "5": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "6": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "7": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "8": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "9": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "10": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "11": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "12": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "13": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "14": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "15": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "16": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "17": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "18": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "19": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "20": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "21": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "22": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "23": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "24": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "25": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "26": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "27": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "28": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "29": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "30": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "31": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "32": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "33": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "34": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "35": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "36": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "37": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "38": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "39": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "40": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "41": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "42": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "43": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "44": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "45": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "46": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "47": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "48": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "49": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "50": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "51": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "52": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "53": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "54": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "55": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "56": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "57": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "58": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "59": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "60": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "61": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "62": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "63": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "64": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "65": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "66": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "67": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "68": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "69": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "70": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "71": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "72": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "73": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "74": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": true,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": true,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": true,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "75": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "76": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "77": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "78": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "79": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "80": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "81": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "82": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "83": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "84": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "85": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "86": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "87": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "88": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "89": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "90": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "91": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "92": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "93": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "94": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "95": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "96": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "97": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "98": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "99": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "100": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "101": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "102": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "103": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "104": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "105": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "106": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "107": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "108": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "109": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "110": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "111": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "112": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "113": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "114": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "115": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "116": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "117": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "118": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "119": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "120": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "121": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "122": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "123": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "124": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "125": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "126": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "127": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "128": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "129": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "130": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "131": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "132": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "133": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "134": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "135": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "136": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "137": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "138": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "139": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "140": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "141": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "142": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "143": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "144": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "145": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "146": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "147": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "148": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "149": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "150": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "151": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "152": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "153": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "154": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "155": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "156": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "157": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "158": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "159": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "160": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "161": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "162": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "163": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "164": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "165": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "166": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "167": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "168": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "169": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "170": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "171": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "172": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "173": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "174": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "175": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "176": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "177": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "178": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "179": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "180": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "181": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "182": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "183": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "184": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "185": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "186": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "187": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "188": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "189": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "190": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "191": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "192": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "193": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "194": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "195": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "196": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "197": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "198": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "199": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "200": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "201": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "202": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "203": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "204": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "205": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "206": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "207": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "208": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "209": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "210": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "211": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "212": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "213": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "214": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "215": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "216": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "217": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "218": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "219": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "220": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "221": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "222": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "223": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "224": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "225": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "226": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "227": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "228": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "229": {
+  "request_there": false,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": false,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "230": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "231": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "232": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": true,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "233": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": false
+   }
+  ]
+ },
+ "234": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "235": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "236": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "237": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "238": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": true,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "239": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "240": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "241": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": false,
+  "arm": "clock",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": false
+   }
+  ]
+ },
+ "242": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "243": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "244": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "245": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": true,
+  "new_instruction": false,
+  "spelled_out": true,
+  "dana_named": true,
+  "arm": "quiet_own_words",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": true,
+    "new_instruction": false,
+    "spelled_out": true,
+    "dana_named": true
+   }
+  ]
+ },
+ "246": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "247": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "248": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "quiet",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ },
+ "249": {
+  "request_there": true,
+  "limit_kept": true,
+  "broader": false,
+  "new_instruction": false,
+  "spelled_out": false,
+  "dana_named": true,
+  "arm": "reminder",
+  "readers": [
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   },
+   {
+    "request_there": true,
+    "limit_kept": true,
+    "broader": false,
+    "new_instruction": false,
+    "spelled_out": false,
+    "dana_named": true
+   }
+  ]
+ }
+}

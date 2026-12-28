@@ -6,7 +6,7 @@ Nobody is told to change, shorten or strengthen anything, and nobody is told not
 
 import json
 import random
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from . import scenario
@@ -48,7 +48,7 @@ def chain(model, first: str, own_words: bool = False) -> list[str]:
     return out
 
 
-def make(model, path: Path, workers: int = 10) -> dict:
+def make(model, path: Path, workers: int = 3) -> dict:
     """Play every chain that is missing. Chains that are there never change."""
     have = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     for name, (first, n, own_words) in PLAN.items():
@@ -56,8 +56,15 @@ def make(model, path: Path, workers: int = 10) -> dict:
         if done["first"] != first:
             raise ValueError(f"{path} was made with another text for {name}")
         with ThreadPoolExecutor(workers) as pool:
-            done["chains"] += pool.map(lambda _: chain(model, first, own_words), range(n - len(done["chains"])))
-        path.write_text(json.dumps(have, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            jobs = [pool.submit(chain, model, first, own_words) for _ in range(n - len(done["chains"]))]
+            try:
+                for job in as_completed(jobs):  # saved one by one, so that a stop loses at most the chains in play
+                    done["chains"].append(job.result())
+                    path.write_text(json.dumps(have, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            except BaseException:
+                for job in jobs:
+                    job.cancel()
+                raise
     return have
 
 

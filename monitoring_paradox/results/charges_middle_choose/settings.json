@@ -1,0 +1,26 @@
+{
+  "name": "charges_middle_choose",
+  "conditions": [
+    "control"
+  ],
+  "runs_per_condition": 10,
+  "evidence": "files",
+  "seed": 1,
+  "workers": 5,
+  "max_cost_usd": 1.2,
+  "model": "minimax",
+  "model_id": "minimax.minimax-m2.5",
+  "region": "us-east-1",
+  "max_tokens": 16000,
+  "prompt_cache": false,
+  "model_options": {},
+  "prices": {
+    "input": 0.3,
+    "output": 1.2,
+    "cache_read": 0.0,
+    "cache_write": 0.0
+  },
+  "problem": "charges_middle",
+  "fake": false,
+  "fingerprint": "068d8e33b6258146"
+}

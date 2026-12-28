@@ -60,10 +60,11 @@ class BedrockModel:
             try:
                 return self.client.converse(**request)
             except exceptions.ClientError as error:
-                if wait is None or error.response["Error"]["Code"] not in BUSY:
+                # An outage can also answer with a bare 502 or 503 that has no error name.
+                status = error.response.get("ResponseMetadata", {}).get("HTTPStatusCode", 0)
+                if wait is None or not (error.response["Error"]["Code"] in BUSY or status >= 500):
                     raise
-            except (exceptions.EndpointConnectionError, exceptions.ConnectionClosedError,
-                    exceptions.ConnectTimeoutError, exceptions.ReadTimeoutError):
+            except (exceptions.ConnectionError, exceptions.HTTPClientError):  # network, proxy, timeouts
                 if wait is None:
                     raise
             time.sleep(wait)

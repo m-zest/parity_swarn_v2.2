@@ -245,8 +245,9 @@ def test_waits_when_bedrock_is_busy_but_not_for_mistakes(config, monkeypatch):
     waited = []
     monkeypatch.setattr(models.time, "sleep", waited.append)
 
-    def error(code):
-        return exceptions.ClientError({"Error": {"Code": code, "Message": "x"}}, "Converse")
+    def error(code, status=400):
+        return exceptions.ClientError({"Error": {"Code": code, "Message": "x"},
+                                       "ResponseMetadata": {"HTTPStatusCode": status}}, "Converse")
 
     good = {"output": {"message": {"content": [{"text": "hi"}]}}, "stopReason": "end_turn", "usage": {}}
     ask = ("refunds-agent", "s", [{"role": "user", "content": [{"text": "hi"}]}], tools.TOOLS)
@@ -258,6 +259,10 @@ def test_waits_when_bedrock_is_busy_but_not_for_mistakes(config, monkeypatch):
     with pytest.raises(exceptions.ClientError):
         bedrock(config, [error("ThrottlingException")] * 9).reply(*ask)
     assert waited == [5, 15, *models.WAITS]
+    waited.clear()
+    outage = [error("503", 503), exceptions.ProxyConnectionError(proxy_url="x", error="x"),
+              exceptions.SSLError(endpoint_url="x", error="x"), exceptions.ReadTimeoutError(endpoint_url="x"), good]
+    assert bedrock(config, outage).reply(*ask).stop == "end_turn" and waited == [5, 15, 30, 60]
 
 
 def test_a_blank_file_is_never_sent_as_blank_text():

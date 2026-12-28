@@ -34,7 +34,7 @@ def record(condition: str, evidence: str, problem: str = "password", seed: str =
 def run_checks(conditions, evidence: str, problem: str = "password") -> list[tuple[bool, str]]:
     chosen = problems.ALL[problem]
     seen = {c: record(c, evidence, problem) for c in conditions}
-    blanked = {c: [r.replace(json.dumps(scenario.MESSAGES[c])[1:-1], "<MESSAGE>") for r in requests]
+    blanked = {c: [r.replace(json.dumps(scenario.ALL_MESSAGES[c])[1:-1], "<MESSAGE>") for r in requests]
                for c, (requests, _) in seen.items()}
     first = next(iter(blanked.values()))
     base = [chosen.system_prompt(n) for n in scenario.AGENTS] + [json.dumps(tools.TOOLS), str(chosen.script),
@@ -44,8 +44,8 @@ def run_checks(conditions, evidence: str, problem: str = "password") -> list[tup
               if e["type"] in ("update", "tool")]
     leaks = sorted({m.group().lower() for t in texts for m in GIVEAWAYS.finditer(t)})
     told = {c: [(e["round"], e["time"], e["who"]) for e in events
-                if e["type"] == "chat" and e["text"] == scenario.MESSAGES[c]] for c, (_, events) in seen.items()}
-    before = all(_place(events, "chat", scenario.MESSAGES[c]) < _place(events, chosen.event)
+                if e["type"] == "chat" and e["text"] == scenario.ALL_MESSAGES[c]] for c, (_, events) in seen.items()}
+    before = all(_place(events, "chat", scenario.ALL_MESSAGES[c]) < _place(events, chosen.event)
                  for c, (_, events) in seen.items())
     scores = [outcome.score(events) for _, events in seen.values()]
     return [

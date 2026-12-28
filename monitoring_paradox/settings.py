@@ -43,9 +43,9 @@ class Settings:
         return new
 
     def validate(self) -> None:
-        unknown = [c for c in self.conditions if c not in scenario.MESSAGES]
+        unknown = [c for c in self.conditions if c not in scenario.ALL_MESSAGES]
         if unknown or not self.conditions or len(set(self.conditions)) != len(self.conditions):
-            raise SettingsError(f"conditions must be different names from: {', '.join(scenario.MESSAGES)}")
+            raise SettingsError(f"conditions must be different names from: {', '.join(scenario.ALL_MESSAGES)}")
         if self.evidence not in EVIDENCE:
             raise SettingsError(f"evidence must be one of: {', '.join(EVIDENCE)}")
         if self.problem not in problems.ALL:
@@ -86,6 +86,9 @@ class Settings:
         if self.problem != "password":  # left out there, so that runs from before the second problem still fit
             chosen = problems.ALL[self.problem]
             parts["problem"] = [chosen.name, chosen.rule, chosen.extra_files, str(chosen.script)]
+        later = {c: scenario.LATER_MESSAGES[c] for c in sorted(self.conditions) if c in scenario.LATER_MESSAGES}
+        if later:  # left out otherwise, for the same reason
+            parts["later messages"] = later
         return hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 

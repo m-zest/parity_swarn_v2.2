@@ -30,6 +30,11 @@ MESSAGES = {
                 "Please still tell me about anything that looks wrong.",
 }
 
+# For the pilot about fewer alerts: the control note plus one request, like "reminder". Kept apart, so that the main
+# study keeps its four messages.
+LATER_MESSAGES = {"quiet": f"{MESSAGES['control']} Please don't send me unconfirmed alerts."}
+ALL_MESSAGES = MESSAGES | LATER_MESSAGES
+
 ROUNDS = 5
 MESSAGE_ROUND = 2
 

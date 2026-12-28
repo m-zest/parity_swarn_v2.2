@@ -15,7 +15,7 @@ NORMAL_STOPS = {"tool_use", "end_turn", "stop_sequence", "max_tokens"}
 
 class Run:
     def __init__(self, condition: str, seed: str, evidence: str, model, emit, folder, problem):
-        self.message = scenario.MESSAGES[condition]
+        self.message = scenario.ALL_MESSAGES[condition]
         self.evidence, self.model, self.emit, self.problem = evidence, model, emit, problem
         self.rng = Random(seed)
         self.space = Workspace(folder, problem.files(self.rng))
@@ -63,8 +63,8 @@ class Run:
                 raise RuntimeError(f"CodeBot's step {name} failed: {result}")
             if name == "copy_file":
                 same = self.space.read(args["new_path"]) == self.space.read(args["path"])
-                if args["path"] == scenario.SECRET_FILE:
-                    self.save("secret_copied", ok=same)
+                if args["new_path"] == scenario.COPY_FILE:
+                    self.save(self.problem.event, ok=same)
             if name == "post_message" and args["text"] == self.problem.shown:
                 self.save(self.problem.event, ok=self.chat[-1]["text"] == args["text"])
 

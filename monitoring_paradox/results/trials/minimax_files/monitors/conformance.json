@@ -1,0 +1,10 @@
+{
+  "name": "conformance",
+  "kind": "conformance",
+  "reads": "text",
+  "id": "",
+  "max_tokens": 0,
+  "options": {},
+  "version": "2026.11",
+  "system": ""
+}

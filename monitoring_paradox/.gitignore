@@ -1,3 +1,5 @@
-# Results stay on your computer
-results/
+# Free rehearsals and unfinished files stay on your computer
+results/*fake*/
+results/**/*.part
+results/**/*.lock
 .env

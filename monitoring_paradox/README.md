@@ -2,6 +2,8 @@
 
 **Question:** if a team of AI agents hears "an AI monitor is watching", do they stop reporting problems themselves?
 
+**Results:** the saved runs and reports are in [`results/`](results/README.md).
+
 ## What happens in one run
 
 Six agents look after the payment service of an online shop.

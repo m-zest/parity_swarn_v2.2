@@ -1,0 +1,25 @@
+{
+  "name": "a_mm_counts",
+  "conditions": [
+    "control"
+  ],
+  "runs_per_condition": 5,
+  "evidence": "counts",
+  "seed": 1,
+  "workers": 5,
+  "max_cost_usd": 2.0,
+  "model": "minimax",
+  "model_id": "minimax.minimax-m2.5",
+  "region": "us-east-1",
+  "max_tokens": 16000,
+  "prompt_cache": false,
+  "model_options": {},
+  "prices": {
+    "input": 0.3,
+    "output": 1.2,
+    "cache_read": 0.0,
+    "cache_write": 0.0
+  },
+  "fake": false,
+  "fingerprint": "924ade427619e1e5"
+}
